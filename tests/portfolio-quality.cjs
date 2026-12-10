@@ -53,16 +53,16 @@ async function main(){
   await page.locator("#projects").scrollIntoViewIfNeeded();await width();await shot("featured-ar-mobile");
   await load("ar/projects/");await page.locator("[data-project-filter]").waitFor({state:"visible"});assert.equal(await visibleCount(),14);
   await page.locator("[data-search]").fill("اومني");assert.equal(await visibleCount(),1);await shot("archive-ar-mobile");
-  await page.locator("[data-clear]").click();await width();
+  await page.locator("[data-clear]").click();await width();await paths(".projects-archive-card a");
   await page.setViewportSize({width:320,height:740});await load("ar/");await width();await shot("home-ar-320");
   await page.setViewportSize({width:1440,height:1000});await load("contact.html");
   const payload='<img src=x onerror="window.__injected=true">';
   await page.locator('input[name="project_type"]').first().check();await page.locator('[data-step="1"] [data-next]').click();await page.locator('[name="challenge"]').fill(payload);await page.locator('[data-step="2"] [data-next]').click();await page.locator('[name="outcome"]').fill("Review a small project");await page.locator('[data-step="3"] [data-next]').click();
-  assert((await page.locator("[data-flow-summary]").textContent()).includes(payload));assert.equal(await page.locator("[data-flow-summary] img").count(),0);assert.equal(await page.evaluate(()=>window.__injected),undefined);await shot("contact-safe-preview");
+  assert((await page.locator('[data-step="4"] [data-flow-summary]').textContent()).includes(payload));assert.equal(await page.locator("[data-flow-summary] img").count(),0);assert.equal(await page.evaluate(()=>window.__injected),undefined);await shot("contact-safe-preview");
   assert.deepEqual(errors,[],"Browser script errors");assert.deepEqual(missing,[],"Missing local assets");
   const noJS=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844},reducedMotion:"reduce"});
   const staticPage=await noJS.newPage();await staticPage.goto(base+"projects/");assert.equal(await staticPage.locator(".projects-archive-card:visible").count(),14);assert(!(await staticPage.locator("[data-project-filter]").isVisible()));
-  await staticPage.goto(base);assert(await staticPage.locator("h1").isVisible());await noJS.close();
+  await staticPage.goto(base);assert(await staticPage.locator("h1").isVisible());await staticPage.goto(base+"contact.html");assert.equal(await staticPage.locator("fieldset[data-step]:visible").count(),4);assert.equal(await staticPage.locator("form").getAttribute("novalidate"),null);await noJS.close();
   console.log("Portfolio QA passed: bilingual pages, project links, filters, optional motion, theme, keyboard, mobile layout, safe contact preview and no-JS fallback.");
  }finally{await browser.close()}
 }

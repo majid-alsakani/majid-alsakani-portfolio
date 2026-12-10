@@ -24,7 +24,7 @@ async function main(){
   await page.route("**/formsubmit.co/**",r=>r.abort()); // Never submit an actual enquiry.
   const load=async p=>{await page.goto(base+p,{waitUntil:"domcontentloaded"});await page.waitForFunction(()=>document.readyState!=="loading");await page.locator("h1").waitFor({state:"visible"});await page.evaluate(()=>document.fonts.ready).catch(()=>{});};
   const shot=async name=>{await page.screenshot({path:"visual-qa/"+name+".png",animations:"disabled",timeout:30000})};
-  const width=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"Horizontal overflow at "+page.url());
+  const width=async()=>{const info=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,overflow:[...document.querySelectorAll("body *")].filter(n=>{const b=n.getBoundingClientRect();return b.width>0&&(b.right>innerWidth+2||b.left< -2)&&getComputedStyle(n).visibility!=="hidden"}).slice(0,30).map(n=>({name:n.tagName,cls:String(n.className).slice(0,80),left:Math.round(n.getBoundingClientRect().left),right:Math.round(n.getBoundingClientRect().right)}))}));if(info.scroll>info.width+1){console.error(JSON.stringify(info));await shot("overflow-diagnostic");}assert(info.scroll<=info.width+1,"Horizontal overflow at "+page.url())};
   const visibleCount=async()=>page.locator(".projects-archive-card:not([hidden])").count();
   const paths=async selector=>{for(const link of await page.locator(selector).evaluateAll(as=>as.map(a=>a.getAttribute("href")).filter(h=>h&&h.startsWith("/majid-alsakani-portfolio/")))){const u=new URL(link,base);const r=await context.request.get(u.href);assert.equal(r.status(),200,link)}};
   await load("");assert.match(await page.locator("h1").innerText(),/Majid Al-Sakani/);

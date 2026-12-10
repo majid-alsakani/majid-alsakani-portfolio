@@ -99,3 +99,5 @@ html[dir=rtl] .portfolio-refresh .cine-scene-copy h2{letter-spacing:0;line-heigh
 .portfolio-refresh .cine-scene-copy{min-width:0}
 .portfolio-refresh .cine-article{min-width:0}
 }
+
+@media(max-width:760px){.portfolio-refresh .project-index{margin-inline:0;max-width:100%;width:100%;padding-inline:0}.portfolio-refresh .system-image-wrap{min-width:0;max-width:100%;overflow:hidden}.portfolio-refresh .system-image-wrap img{max-width:100%;height:auto;object-fit:cover}.portfolio-refresh .project-index-featured,.portfolio-refresh .project-directory-and-updates{min-width:0;max-width:100%}}

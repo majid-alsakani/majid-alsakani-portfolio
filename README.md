@@ -21,3 +21,5 @@ Official personal portfolio site: <https://majid-alsakani.github.io/majid-alsaka
 ## Portfolio quality checks
 
 The bilingual home and searchable project directory prioritize inspectable project evidence. Decorative media is opt-in; the original product walkthrough is available as an optional disclosure. Run the repeatable Chromium checks with `npm install --no-save --ignore-scripts playwright@1.51.1`, `npx playwright install chromium` and `node tests/portfolio-quality.cjs`. Screenshots are produced under `visual-qa/`. Contact preview renders user content as text; the tests do not submit the contact form. Roadmap metrics are a dated repository snapshot, not user adoption or proficiency.
+
+Two evidence-first case studies (Developer Roadmap and Omni Agent AI) are available in English and Arabic. They link to pinned source revisions, distinguish diagrams and existing screenshots, and state model and prototype limitations. No production performance, customer adoption or independent audit is asserted.

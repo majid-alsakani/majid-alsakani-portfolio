@@ -17,3 +17,7 @@ Official personal portfolio site: <https://majid-alsakani.github.io/majid-alsaka
 | Omni Agent AI | — | `omni-agent-ai` |
 
 © Majid Al-Sakani — All rights reserved.
+
+## Portfolio quality checks
+
+The bilingual home and searchable project directory prioritize inspectable project evidence. Decorative media is opt-in; the original product walkthrough is available as an optional disclosure. Run the repeatable Chromium checks with `npm install --no-save --ignore-scripts playwright@1.51.1`, `npx playwright install chromium` and `node tests/portfolio-quality.cjs`. Screenshots are produced under `visual-qa/`. Contact preview renders user content as text; the tests do not submit the contact form. Roadmap metrics are a dated repository snapshot, not user adoption or proficiency.

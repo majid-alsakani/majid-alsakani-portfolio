@@ -2,14 +2,14 @@
 (function () {
   var root = document.documentElement;
   var themeToggle = document.getElementById("theme");
-  var storedTheme = localStorage.getItem("majid-theme");
-  root.dataset.theme = storedTheme || "dark";
+  var storedTheme; try { storedTheme = localStorage.getItem("majid-theme"); } catch (_) {}
+  root.dataset.theme = storedTheme === "light" ? "light" : "dark";
 
   if (themeToggle) {
     themeToggle.textContent = root.dataset.theme === "light" ? "☼" : "◐";
     themeToggle.addEventListener("click", function () {
       root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
-      localStorage.setItem("majid-theme", root.dataset.theme);
+      try { localStorage.setItem("majid-theme", root.dataset.theme); } catch (_) {}
       themeToggle.textContent = root.dataset.theme === "light" ? "☼" : "◐";
     });
   }
@@ -177,7 +177,7 @@
       heroVisual.style.setProperty("--hero-tilt", tilt.toFixed(2));
       heroVisual.style.setProperty("--page-y", String(Math.max(-500, Math.min(500, heroPosition.top))));
     }
-    if (!chapter || !stage || !scenes.length || window.innerWidth <= 960 || reduceMotion) return;
+    if (document.body.classList.contains("portfolio-refresh") || !chapter || !stage || !scenes.length || window.innerWidth <= 960 || reduceMotion) return;
     var rect = chapter.getBoundingClientRect();
     var travel = Math.max(1, rect.height - window.innerHeight);
     var progress = Math.max(0, Math.min(0.9999, -rect.top / travel));

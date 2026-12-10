@@ -17,7 +17,7 @@ jobs:
           node-version: '22'
       - run: npm install --no-save --ignore-scripts playwright@1.51.1
       - run: npx playwright install --with-deps chromium
-      - run: node --check docs/assets/js/cinema-home.js && node --check docs/assets/js/portfolio-refresh.js && node --check docs/assets/js/evidence-files.js
+      - run: node --check docs/assets/js/cinema-home.js && node --check docs/assets/js/portfolio-refresh.js && node --check docs/assets/js/evidence-files.js && node --check docs/assets/js/case-study-v2.js
       - run: node tests/portfolio-quality.cjs
       - uses: actions/upload-artifact@v4
         if: always()

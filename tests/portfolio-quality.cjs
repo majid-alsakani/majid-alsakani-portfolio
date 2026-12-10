@@ -55,6 +55,11 @@ async function main(){
   await page.locator("[data-search]").fill("اومني");assert.equal(await visibleCount(),1);await shot("archive-ar-mobile");
   await page.locator("[data-clear]").click();await width();await paths(".projects-archive-card a");
   await page.setViewportSize({width:320,height:740});await load("ar/");await width();await shot("home-ar-320");
+  await page.setViewportSize({width:1440,height:1000});await load("case-studies/developer-roadmap.html");
+  assert.equal(await page.locator(".fact").count(),4);assert.match(await page.locator(".facts").innerText(),/74.6%/);assert.equal(await page.locator("link[hreflang=ar]").getAttribute("href"),"https://majid-alsakani.github.io/majid-alsakani-portfolio/ar/case-studies/developer-roadmap.html");await width();await shot("roadmap-case-desktop-en");
+  await page.setViewportSize({width:390,height:844});await load("ar/case-studies/developer-roadmap.html");assert.equal(await page.locator("html").getAttribute("dir"),"rtl");assert.equal(await page.locator(".flow>div").count(),4);await width();await shot("roadmap-case-mobile-ar");
+  await page.setViewportSize({width:1440,height:1000});await load("case-studies/omni-agent-ai.html");assert.match(await page.locator(".eyebrow").first().innerText(),/PROTOTYPE/);assert.equal(await page.locator(".visual img").evaluate(i=>i.complete&&i.naturalWidth>0),true);await width();await shot("omni-case-desktop-en");
+  await page.setViewportSize({width:320,height:740});await load("ar/case-studies/omni-agent-ai.html");await width();await shot("omni-case-mobile-ar");
   await page.setViewportSize({width:1440,height:1000});await load("contact.html");
   const payload='<img src=x onerror="window.__injected=true">';
   await page.locator('input[name="project_type"]').first().check();await page.locator('[data-step="1"] [data-next]').click();await page.locator('[name="challenge"]').fill(payload);await page.locator('[data-step="2"] [data-next]').click();await page.locator('[name="outcome"]').fill("Review a small project");await page.locator('[data-step="3"] [data-next]').click();

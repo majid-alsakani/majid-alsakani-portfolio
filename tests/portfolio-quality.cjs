@@ -60,6 +60,27 @@ async function main(){
   await page.setViewportSize({width:390,height:844});await load("ar/case-studies/developer-roadmap.html");assert.equal(await page.locator("html").getAttribute("dir"),"rtl");assert.equal(await page.locator(".flow>div").count(),4);await width();await shot("roadmap-case-mobile-ar");
   await page.setViewportSize({width:1440,height:1000});await load("case-studies/omni-agent-ai.html");assert.match(await page.locator(".eyebrow").first().innerText(),/PROTOTYPE/);assert.equal(await page.locator(".visual img").evaluate(i=>i.complete&&i.naturalWidth>0),true);await width();await shot("omni-case-desktop-en");
   await page.setViewportSize({width:320,height:740});await load("ar/case-studies/omni-agent-ai.html");await width();await shot("omni-case-mobile-ar");
+  await page.setViewportSize({width:1440,height:1000});await load("case-studies/");
+  assert.equal(await page.locator(".evidence-record").count(),14);assert.equal(await page.locator(".lens").count(),6);assert.equal(await page.locator(".flow-step").count(),8);
+  assert.equal(await page.locator(".evidence-record[data-kind=pinned]").count(),2);
+  await page.locator("[data-evidence-filter]").waitFor({state:"visible"});await width();await shot("evidence-home-desktop-en");
+  await page.locator(".architecture-card").first().scrollIntoViewIfNeeded();await page.locator(".architecture-card").first().locator(".flow-step summary").nth(1).click();
+  assert.equal(await page.locator(".architecture-card").first().locator(".flow-step").nth(1).evaluate(n=>n.open),true);
+  assert.match(await page.locator(".architecture-card").first().locator(".flow-step").nth(1).locator("a").getAttribute("href"),/d12dfd17f3047606ae548ffc1c987e6357cf82a1\/docs\/assets\/atlas-core\.js/);
+  await shot("evidence-architecture-desktop-en");
+  await page.locator("[data-kind-select]").selectOption("pinned");assert.equal(await page.locator(".evidence-record:not([hidden])").count(),2);
+  await page.locator("[data-category-select]").selectOption("ai");assert.equal(await page.locator(".evidence-record:not([hidden])").count(),1);
+  await page.locator("[data-query]").fill("no matching phrase");assert.equal(await page.locator(".evidence-record:not([hidden])").count(),0);assert(await page.locator("[data-evidence-empty]").isVisible());
+  await page.locator("[data-reset]").click();assert.equal(await page.locator(".evidence-record:not([hidden])").count(),14);await paths(".record-links a,.lens-links a");
+  await page.locator("[data-category-select]").selectOption("quality");assert.equal(await page.locator(".evidence-record:not([hidden])").count(),6);await shot("evidence-library-desktop-en");
+  await page.setViewportSize({width:390,height:844});await load("ar/case-studies/");assert.equal(await page.locator("html").getAttribute("dir"),"rtl");assert.equal(await page.locator(".evidence-record").count(),14);assert.equal(await page.locator(".record-links a").filter({hasText:"(EN)"}).count(),2);await width();await shot("evidence-home-mobile-ar");
+  await page.locator("[data-query]").fill("اومني");assert.equal(await page.locator(".evidence-record:not([hidden])").count(),1);await page.locator("[data-evidence-count]").scrollIntoViewIfNeeded();await shot("evidence-search-mobile-ar");
+  await page.locator("[data-reset]").click();await paths(".record-links a,.lens-links a");await page.locator(".architecture-card").last().scrollIntoViewIfNeeded();await page.locator(".architecture-card").last().locator(".flow-step summary").nth(2).click();await width();await shot("evidence-architecture-mobile-ar");
+  await page.locator("#theme").click();assert.equal(await page.locator("html").getAttribute("data-theme"),"light");await page.setViewportSize({width:320,height:740});await width();await shot("evidence-mobile-light-320");
+  await page.setViewportSize({width:1440,height:1000});await load("");
+  assert.equal(await page.locator(".home-evidence-links a").count(),3);assert.equal(await page.locator(".project-directory-detail").evaluate(n=>n.open),false);assert.equal(await page.locator(".engineering-method-detail").evaluate(n=>n.open),false);
+  await page.locator(".home-evidence-v3").scrollIntoViewIfNeeded();await shot("home-evidence-v3-desktop");await page.locator(".engineering-method-detail summary").click();assert(await page.locator("#method").isVisible());await page.locator(".engineering-method-detail summary").click();
+  await page.setViewportSize({width:390,height:844});await load("ar/");await page.locator(".project-directory-detail summary").click();assert.equal(await page.locator(".project-directory-item:visible").count(),11);await width();await page.locator(".project-directory-detail summary").click();await page.locator(".home-evidence-v3").scrollIntoViewIfNeeded();await shot("home-evidence-v3-mobile-ar");
   await page.setViewportSize({width:1440,height:1000});await load("contact.html");
   const payload='<img src=x onerror="window.__injected=true">';
   await page.locator('input[name="project_type"]').first().check();await page.locator('[data-step="1"] [data-next]').click();await page.locator('[name="challenge"]').fill(payload);await page.locator('[data-step="2"] [data-next]').click();await page.locator('[name="outcome"]').fill("Review a small project");await page.locator('[data-step="3"] [data-next]').click();
@@ -67,7 +88,7 @@ async function main(){
   assert.deepEqual(errors,[],"Browser script errors");assert.deepEqual(missing,[],"Missing local assets");
   const noJS=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844},reducedMotion:"reduce"});
   const staticPage=await noJS.newPage();await staticPage.goto(base+"projects/");assert.equal(await staticPage.locator(".projects-archive-card:visible").count(),14);assert(!(await staticPage.locator("[data-project-filter]").isVisible()));
-  await staticPage.goto(base);assert(await staticPage.locator("h1").isVisible());await staticPage.goto(base+"contact.html");assert.equal(await staticPage.locator("fieldset[data-step]:visible").count(),4);assert.equal(await staticPage.locator("form").getAttribute("novalidate"),null);await noJS.close();
+  await staticPage.goto(base);assert(await staticPage.locator("h1").isVisible());await staticPage.goto(base+"case-studies/");assert.equal(await staticPage.locator(".evidence-record:visible").count(),14);assert(!(await staticPage.locator("[data-evidence-filter]").isVisible()));await staticPage.locator(".flow-step summary").nth(1).click();assert(await staticPage.locator(".flow-step").nth(1).evaluate(n=>n.open));await staticPage.goto(base+"contact.html");assert.equal(await staticPage.locator("fieldset[data-step]:visible").count(),4);assert.equal(await staticPage.locator("form").getAttribute("novalidate"),null);await noJS.close();
   console.log("Portfolio QA passed: bilingual pages, project links, filters, optional motion, theme, keyboard, mobile layout, safe contact preview and no-JS fallback.");
  }finally{await browser.close()}
 }

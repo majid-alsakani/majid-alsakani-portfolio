@@ -101,3 +101,21 @@ html[dir=rtl] .portfolio-refresh .cine-scene-copy h2{letter-spacing:0;line-heigh
 }
 
 @media(max-width:760px){.portfolio-refresh .project-index{margin-inline:0;max-width:100%;width:100%;padding-inline:0}.portfolio-refresh .system-image-wrap{min-width:0;max-width:100%;overflow:hidden}.portfolio-refresh .system-image-wrap img{max-width:100%;height:auto;object-fit:cover}.portfolio-refresh .project-index-featured,.portfolio-refresh .project-directory-and-updates{min-width:0;max-width:100%}}
+
+/* Product gallery: keep the actual imagery separate from readable project evidence. */
+.cinema-home.portfolio-refresh .project-index{width:min(100%,var(--cinema-max));max-width:100%;margin-inline:auto;padding-inline:clamp(16px,3vw,42px)}
+.cinema-home.portfolio-refresh .project-index-featured{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.cinema-home.portfolio-refresh .project-card{padding:16px;justify-content:flex-start;background:var(--cinema-bg-raised);color:var(--cinema-ink);min-height:0;overflow:hidden}
+.cinema-home.portfolio-refresh .project-card img{position:relative;z-index:0;inset:auto;display:block;aspect-ratio:16/10;width:100%;height:auto;object-fit:contain;background:#091626;border:1px solid var(--cinema-line);border-radius:6px;margin-bottom:16px;transition:none}
+.cinema-home.portfolio-refresh .project-card:hover img{transform:none;filter:none}
+.cinema-home.portfolio-refresh .project-card::after{display:none}
+.cinema-home.portfolio-refresh .project-card-index{position:static;display:block;margin-bottom:6px;color:var(--cinema-amber)}
+.cinema-home.portfolio-refresh .project-card-type,.cinema-home.portfolio-refresh .project-card p{color:var(--cinema-muted)}
+.cinema-home.portfolio-refresh .project-card h3{color:var(--cinema-ink);font-size:clamp(24px,2.6vw,35px);margin:10px 0 7px}
+.cinema-home.portfolio-refresh .project-card p{min-height:0;margin-bottom:14px}
+.cinema-home.portfolio-refresh .project-card-links{margin-top:auto;padding-top:5px}
+.cinema-home.portfolio-refresh .project-card-links a{border:1px solid var(--cinema-line-strong);background:var(--cinema-bg);color:var(--cinema-ink);border-radius:5px;min-height:36px}
+.cinema-home.portfolio-refresh .project-card-links a:first-child{color:var(--cinema-blue-pale)}
+.cinema-home.portfolio-refresh .project-card-links a:hover{background:var(--cinema-blue);color:white}
+@media(max-width:960px){.cinema-home.portfolio-refresh .project-index-featured{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:660px){.cinema-home.portfolio-refresh .project-index-featured{grid-template-columns:1fr}.cinema-home.portfolio-refresh .project-card{padding:12px}.cinema-home.portfolio-refresh .project-index{padding-inline:14px}.cinema-home.portfolio-refresh .project-card img{margin-bottom:12px}}

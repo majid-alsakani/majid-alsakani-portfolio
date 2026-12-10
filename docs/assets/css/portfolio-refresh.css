@@ -1,0 +1,73 @@
+/* Evidence-first refresh: preserve Signal Noir imagery, make the identity and work easier to inspect. */
+.portfolio-refresh [data-reveal]{opacity:1!important;transform:none!important;visibility:visible!important}
+.portfolio-refresh .cine-topbar{gap:14px}
+.portfolio-refresh .cine-controls{flex-shrink:0}
+.portfolio-refresh .skip-link,.evidence-archive .skip-link{position:absolute;inset-inline-start:16px;top:12px;z-index:10000;padding:10px 16px;background:#fff;color:#07172a;transform:translateY(-200%);border:2px solid #276bb9}
+.portfolio-refresh .skip-link:focus,.evidence-archive .skip-link:focus{transform:none}
+.portfolio-refresh :is(a,button,input,select):focus-visible,.evidence-archive :is(a,button):focus-visible{outline:3px solid var(--cinema-blue-pale,#67a8ff);outline-offset:3px}
+.portfolio-refresh .cinematic-hero{height:auto;min-height:min(760px,100svh);max-height:none;grid-template-columns:minmax(0,1.12fr) minmax(280px,.88fr);background:var(--cinema-bg)}
+.portfolio-refresh .cinematic-hero::before,.portfolio-refresh .hero-portrait-wrap::before,.portfolio-refresh .hero-orbit,.portfolio-refresh .hero-scroll-cue::after{animation:none!important}
+.portfolio-refresh .hero-copy{padding-block:126px 94px;min-width:0}
+.portfolio-refresh .hero-copy .cine-title{font-size:clamp(46px,6vw,92px);line-height:1.03;letter-spacing:-.06em;margin:14px 0 18px;overflow-wrap:anywhere}
+html[dir=rtl] .portfolio-refresh .hero-copy{margin-left:0;margin-right:max(44px,calc((100vw - var(--cinema-max))/2 + 44px));padding-inline:0 34px}
+html[dir=rtl] .portfolio-refresh .hero-copy .cine-title{letter-spacing:normal;line-height:1.3;font-size:clamp(40px,5.7vw,78px)}
+.portfolio-refresh .hero-copy .cine-title em{display:block;font-size:.48em;letter-spacing:0;line-height:1.3;margin-top:13px;color:var(--cinema-blue-pale)}
+.portfolio-refresh .hero-copy .cine-title em::after{display:none}
+.portfolio-refresh .hero-copy .cine-copy{max-width:55ch;line-height:1.7;margin:0 0 14px}
+.portfolio-refresh .hero-visual{min-height:500px}
+.portfolio-refresh .hero-portrait-wrap{transform:none!important}
+.portfolio-refresh .hero-portrait{filter:none;mix-blend-mode:normal}
+.portfolio-refresh .hero-reel{opacity:.28}
+.portfolio-refresh .hero-reel:not([data-playing]){display:none}
+.portfolio-refresh .hero-visual .motion-control{position:absolute;z-index:8;inset-inline-start:18px;bottom:18px;background:#07172a;color:#f1f6ff;border:1px solid #6587b4;padding:8px 11px;font:600 12px/1.4 system-ui;border-radius:6px}
+.portfolio-refresh .hero-visual .motion-control:hover{background:#183653}
+.portfolio-refresh .hero-index,.portfolio-refresh .hero-scroll-cue{display:none}
+.portfolio-refresh .cine-statement{min-height:0;padding-block:clamp(32px,6vw,76px)}
+.portfolio-refresh .cine-statement h2{font-size:clamp(30px,4.3vw,60px);line-height:1.15;letter-spacing:-.045em}
+html[dir=rtl] .portfolio-refresh .cine-statement h2{letter-spacing:0;line-height:1.4}
+.portfolio-refresh .skill-strip{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
+.portfolio-refresh .skill-strip span{border:1px solid var(--cinema-line-strong);color:var(--cinema-ink);padding:5px 9px;border-radius:5px;font:600 11px/1.5 system-ui}
+.portfolio-refresh .proof-brief{max-width:var(--cinema-max);margin:auto;padding:clamp(22px,5vw,55px) clamp(18px,4vw,44px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:24px;align-items:center}
+.portfolio-refresh .proof-brief h2{margin:9px 0;font-size:clamp(24px,3vw,37px);line-height:1.24}
+.portfolio-refresh .proof-brief p{color:var(--cinema-muted);font-size:14px;margin:5px 0}
+.portfolio-refresh .proof-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.portfolio-refresh .proof-grid a{display:grid;gap:6px;align-content:start;background:var(--cinema-bg-raised);padding:13px;border:1px solid var(--cinema-line);border-radius:8px;overflow-wrap:anywhere}
+.portfolio-refresh .proof-grid a:hover{border-color:var(--cinema-blue)}
+.portfolio-refresh .proof-grid b{font:600 clamp(19px,3vw,31px)/1.2 "Space Grotesk",system-ui;color:var(--cinema-blue-pale)}
+.portfolio-refresh .proof-grid small{color:var(--cinema-muted);font-size:11px}
+.portfolio-refresh .roadmap-evidence{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:center;padding:22px;margin:0 0 25px;border:1px solid var(--cinema-line-strong);background:var(--cinema-bg-raised);border-radius:10px}
+.portfolio-refresh .roadmap-evidence h3{margin:5px 0 6px;font-size:clamp(23px,3vw,32px)}
+.portfolio-refresh .roadmap-evidence p{margin:3px 0;color:var(--cinema-muted);font-size:13px;line-height:1.7}
+.portfolio-refresh .roadmap-evidence .roadmap-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.portfolio-refresh .roadmap-evidence .roadmap-links a{padding:8px 11px;border:1px solid var(--cinema-line-strong);font-size:12px;border-radius:5px}
+.portfolio-refresh .roadmap-evidence .roadmap-links a:first-child{color:var(--cinema-blue-pale);border-color:var(--cinema-blue)}
+.portfolio-refresh .roadmap-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.portfolio-refresh .roadmap-metrics>div{min-width:0;padding:10px;background:var(--cinema-bg);border:1px solid var(--cinema-line);border-radius:6px}
+.portfolio-refresh .roadmap-metrics b{display:block;font:600 clamp(22px,3vw,32px)/1.25 "Space Grotesk",system-ui;color:var(--cinema-blue-pale)}
+.portfolio-refresh .roadmap-metrics small{font-size:11px;color:var(--cinema-muted)}
+.portfolio-refresh .roadmap-metrics .coverage{grid-column:1/-1}
+.portfolio-refresh .roadmap-metrics progress{width:100%;height:8px;accent-color:var(--cinema-blue)}
+/* The former sticky 390vh reel is now a compact, keyboard-readable editorial sequence. */
+.portfolio-refresh .cine-scroll-chapter{height:auto;background:var(--cinema-bg-raised);padding:clamp(18px,4vw,42px)}
+.portfolio-refresh .cine-scroll-stage{height:auto;position:static;overflow:visible;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:var(--cinema-max);margin:auto}
+.portfolio-refresh .cine-scene,.portfolio-refresh .cine-scene.is-active{position:relative;inset:auto;display:flex;flex-direction:column;opacity:1;transform:none;pointer-events:auto;background:var(--cinema-bg);min-width:0;border:1px solid var(--cinema-line);border-radius:8px;overflow:hidden}
+.portfolio-refresh .cine-scene-image{height:clamp(140px,18vw,235px);min-height:0;flex:none}
+.portfolio-refresh .cine-scene-image img{transform:none;filter:none}
+.portfolio-refresh .cine-scene-copy{background:var(--cinema-bg);padding:18px;flex:1;justify-content:flex-start;color:var(--cinema-ink)}
+.portfolio-refresh .cine-scene-copy h2{max-width:none;font-size:clamp(25px,3vw,41px);line-height:1.1;letter-spacing:-.035em;margin:10px 0}
+html[dir=rtl] .portfolio-refresh .cine-scene-copy h2{letter-spacing:0;line-height:1.4}
+.portfolio-refresh .cine-scene-copy .scene-fact{grid-template-columns:1fr;gap:3px}
+.portfolio-refresh .cine-scene-copy .scene-fact p{color:var(--cinema-muted)}
+.portfolio-refresh .cine-scene-copy .cine-button{margin-top:auto;align-self:start}
+.portfolio-refresh .cine-reel-hud,.portfolio-refresh .cine-scene-dots{display:none}
+.portfolio-refresh .project-filters{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto;gap:10px;align-items:end;padding:17px;margin:0 0 18px;border:1px solid var(--cinema-line-strong);border-radius:10px;background:var(--cinema-bg-raised)}
+.portfolio-refresh .project-filters[hidden],.portfolio-refresh .projects-archive-card[hidden],.portfolio-refresh .project-no-results[hidden]{display:none!important}
+.portfolio-refresh .project-filters label{display:block;color:var(--cinema-muted);font-size:12px;font-weight:700;margin-bottom:5px}
+.portfolio-refresh .project-filters input,.portfolio-refresh .project-filters select{width:100%;min-width:0;height:43px;background:var(--cinema-bg);color:var(--cinema-ink);border:1px solid var(--cinema-line-strong);padding:8px 11px;border-radius:6px;font:inherit;font-size:14px}
+.portfolio-refresh .project-filter-count{grid-column:1/-1;color:var(--cinema-muted);font-size:12px;margin:0}
+.portfolio-refresh .project-no-results{padding:24px;border:1px dashed var(--cinema-line-strong);color:var(--cinema-muted)}
+.portfolio-refresh .projects-archive-card{min-width:0;overflow-wrap:anywhere}
+.evidence-archive .ef-reel-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.65}
+@media(max-width:960px){.portfolio-refresh .cinematic-hero{grid-template-columns:1fr;min-height:0}.portfolio-refresh .hero-copy,html[dir=rtl] .portfolio-refresh .hero-copy{margin:0;padding:100px 28px 22px}.portfolio-refresh .hero-visual{min-height:370px}.portfolio-refresh .hero-portrait-wrap{width:min(340px,62vw);margin:0}.portfolio-refresh .cine-scroll-stage{grid-template-columns:1fr}.portfolio-refresh .cine-scene-image{height:clamp(180px,45vw,310px)}}
+@media(max-width:660px){.portfolio-refresh .cine-topbar{gap:6px}.portfolio-refresh .hero-copy,html[dir=rtl] .portfolio-refresh .hero-copy{padding:100px 20px 18px}.portfolio-refresh .hero-copy .cine-title{font-size:clamp(40px,12vw,62px)}.portfolio-refresh .hero-visual{min-height:350px}.portfolio-refresh .proof-brief,.portfolio-refresh .roadmap-evidence,.portfolio-refresh .project-filters{grid-template-columns:1fr}.portfolio-refresh .proof-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.portfolio-refresh .roadmap-evidence{padding:14px}.portfolio-refresh .proof-grid a{padding:9px}.portfolio-refresh .proof-grid small{font-size:10px}.portfolio-refresh .cine-statement{grid-template-columns:1fr;gap:8px}.portfolio-refresh .hero-visual .motion-control{bottom:12px;inset-inline-start:12px}}
+@media(prefers-reduced-motion:reduce){.portfolio-refresh *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}

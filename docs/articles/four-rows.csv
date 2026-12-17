@@ -1,0 +1,5 @@
+InvoiceNo,Quantity,UnitPrice
+A100,2,12
+A100,1,6
+A101,3,6
+C100,-1,12

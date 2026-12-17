@@ -98,10 +98,41 @@ async function main(){
   const payload='<img src=x onerror="window.__injected=true">';
   await page.locator('input[name="project_type"]').first().check();await page.locator('[data-step="1"] [data-next]').click();await page.locator('[name="challenge"]').fill(payload);await page.locator('[data-step="2"] [data-next]').click();await page.locator('[name="outcome"]').fill("Review a small project");await page.locator('[data-step="3"] [data-next]').click();
   assert((await page.locator('[data-step="4"] [data-flow-summary]').textContent()).includes(payload));assert.equal(await page.locator("[data-flow-summary] img").count(),0);assert.equal(await page.evaluate(()=>window.__injected),undefined);await shot("contact-safe-preview");
+  // The HTML, downloadable CSV and the two calculation states must agree.
+  for (const locale of ["", "ar/"]) {
+    await page.setViewportSize({width:locale ? 320 : 1280,height:820});
+    await load(locale+"blog.html");
+    const note="articles/average-order-value.html";
+    const card=page.locator("#sales-data h3 a");
+    assert.equal(await card.getAttribute("href"),prefix+locale+note);
+    await card.click();
+    await page.waitForURL(base+locale+note);
+    await width();
+    const doc=await page.locator('script[type="application/ld+json"]').first().textContent();
+    assert.equal(JSON.parse(doc).inLanguage,locale ? "ar" : "en");
+    assert.equal(await page.locator("link[rel=canonical]").getAttribute("href"),"https://majid-alsakani.github.io"+prefix+locale+note);
+    const totals=()=>page.locator(".stats b").allTextContents();
+    assert.deepEqual(await totals(),["36","2","24"]);
+    const toggle=page.getByRole("switch");
+    await toggle.focus();
+    await page.keyboard.press("Space");
+    assert.deepEqual(await totals(),["36","3","16"]);
+    assert.equal(await toggle.getAttribute("aria-checked"),"true");
+    await toggle.click();
+    assert.deepEqual(await totals(),["36","2","24"]);
+    const csv=fs.readFileSync(path.join(root,"articles/four-rows.csv"),"utf8").trim();
+    assert.equal((await page.locator("pre").textContent()).trim(),csv);
+    await paths("article a, nav a");
+    await shot(locale ? "invoice-mobile-ar" : "invoice-desktop-en");
+  }
   assert.deepEqual(errors,[],"Browser script errors");assert.deepEqual(missing,[],"Missing local assets");
   const noJS=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844},reducedMotion:"reduce"});
   const staticPage=await noJS.newPage();await staticPage.goto(base+"projects/");assert.equal(await staticPage.locator(".projects-archive-card:visible").count(),14);assert(!(await staticPage.locator("[data-project-filter]").isVisible()));
-  await staticPage.goto(base);assert(await staticPage.locator("h1").isVisible());await staticPage.goto(base+"case-studies/");assert.equal(await staticPage.locator(".evidence-record:visible").count(),14);assert(!(await staticPage.locator("[data-evidence-filter]").isVisible()));await staticPage.locator(".flow-step summary").nth(1).click();assert(await staticPage.locator(".flow-step").nth(1).evaluate(n=>n.open));await staticPage.goto(base+"career/");assert.equal(await staticPage.locator(".career-project:visible").count(),4);assert(!(await staticPage.locator("[data-focus-controls]").isVisible()));await staticPage.goto(base+"contact.html");assert.equal(await staticPage.locator("fieldset[data-step]:visible").count(),4);assert.equal(await staticPage.locator("form").getAttribute("novalidate"),null);await noJS.close();
+  await staticPage.goto(base);assert(await staticPage.locator("h1").isVisible());await staticPage.goto(base+"case-studies/");assert.equal(await staticPage.locator(".evidence-record:visible").count(),14);assert(!(await staticPage.locator("[data-evidence-filter]").isVisible()));await staticPage.locator(".flow-step summary").nth(1).click();assert(await staticPage.locator(".flow-step").nth(1).evaluate(n=>n.open));await staticPage.goto(base+"career/");assert.equal(await staticPage.locator(".career-project:visible").count(),4);assert(!(await staticPage.locator("[data-focus-controls]").isVisible()));await staticPage.goto(base+"contact.html");assert.equal(await staticPage.locator("fieldset[data-step]:visible").count(),4);assert.equal(await staticPage.locator("form").getAttribute("novalidate"),null);
+  await staticPage.goto(base+"ar/articles/average-order-value.html");
+  assert.equal(await staticPage.locator("#math").textContent(),"48 ÷ 2 = 24");
+  assert.equal(await staticPage.locator("#split").isVisible(),false);
+  await noJS.close();
   console.log("Portfolio QA passed: bilingual pages, project links, filters, optional motion, theme, keyboard, mobile layout, safe contact preview and no-JS fallback.");
  }finally{await browser.close()}
 }

@@ -6,6 +6,22 @@
   <atom:link href="https://majid-alsakani.github.io/majid-alsakani-portfolio/rss.xml" rel="self" type="application/rss+xml" />
   <description>Articles by Majid Al-Sakani (ماجد السكني) on Python, FastAPI, Django, React and AI systems.</description>
   <language>en</language>
+  <item xml:lang="en">
+    <title>How one invoice ID changed average order value from 24 to 16</title>
+    <link>https://majid-alsakani.github.io/majid-alsakani-portfolio/articles/average-order-value.html</link>
+    <guid isPermaLink="true">https://majid-alsakani.github.io/majid-alsakani-portfolio/articles/average-order-value.html</guid>
+    <description>Change one invoice ID in a four-row CSV. See why average order value falls while net sales stay the same, then check the Python code in Omni-Agent AI.</description>
+    <dc:creator>Majid Al-Sakani</dc:creator>
+    <pubDate>Fri, 18 Dec 2026 01:00:00 +0300</pubDate>
+  </item>
+  <item xml:lang="ar">
+    <title>لماذا هبط متوسط الطلب من 24 إلى 16 رغم ثبات المبيعات؟</title>
+    <link>https://majid-alsakani.github.io/majid-alsakani-portfolio/ar/articles/average-order-value.html</link>
+    <guid isPermaLink="true">https://majid-alsakani.github.io/majid-alsakani-portfolio/ar/articles/average-order-value.html</guid>
+    <description>جرّب تغيير رقم فاتورة في أربعة صفوف من بيانات المبيعات. راقب ما يتغيّر في متوسط الطلب وما يبقى ثابتًا في صافي المبيعات.</description>
+    <dc:creator>Majid Al-Sakani</dc:creator>
+    <pubDate>Fri, 18 Dec 2026 01:00:00 +0300</pubDate>
+  </item>
   <item>
     <title>Planner–Executor–Critic: A Practical Architecture for Reliable AI Systems — Majid Al-Sakani</title>
     <link>https://majid-alsakani.github.io/majid-alsakani-portfolio/articles/planner-executor-critic-ai-architecture.html</link>

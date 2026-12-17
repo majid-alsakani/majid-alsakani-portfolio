@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How one invoice ID changed average order value from 24 to 16 | Majid Al-Sakani</title>
+<meta name="author" content="Majid Al-Sakani">
+<meta name="description" content="Change one invoice ID in a four-row CSV. See why average order value falls while net sales stay the same, then check the Python code in Omni-Agent AI.">
+<link rel="canonical" href="https://majid-alsakani.github.io/majid-alsakani-portfolio/articles/average-order-value.html">
+<link rel="alternate" hreflang="ar" href="https://majid-alsakani.github.io/majid-alsakani-portfolio/ar/articles/average-order-value.html">
+<link rel="alternate" hreflang="en" href="https://majid-alsakani.github.io/majid-alsakani-portfolio/articles/average-order-value.html">
+<link rel="alternate" hreflang="x-default" href="https://majid-alsakani.github.io/majid-alsakani-portfolio/articles/average-order-value.html">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="https://majid-alsakani.github.io/majid-alsakani-portfolio/rss.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Majid Al-Sakani">
+<meta property="og:title" content="How one invoice ID changed average order value from 24 to 16">
+<meta property="og:description" content="Change one invoice ID in a four-row CSV. See why average order value falls while net sales stay the same, then check the Python code in Omni-Agent AI.">
+<meta property="og:url" content="https://majid-alsakani.github.io/majid-alsakani-portfolio/articles/average-order-value.html">
+<meta property="og:image" content="https://majid-alsakani.github.io/majid-alsakani-portfolio/assets/projects/omni-command-center.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How one invoice ID changed average order value from 24 to 16">
+<meta name="twitter:description" content="Change one invoice ID in a four-row CSV. See why average order value falls while net sales stay the same, then check the Python code in Omni-Agent AI.">
+<meta name="twitter:image" content="https://majid-alsakani.github.io/majid-alsakani-portfolio/assets/projects/omni-command-center.webp">
+<link rel="icon" href="/majid-alsakani-portfolio/favicon.ico">
+<link rel="stylesheet" href="/majid-alsakani-portfolio/assets/css/order-study.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"How one invoice ID changed average order value from 24 to 16","description":"Change one invoice ID in a four-row CSV. See why average order value falls while net sales stay the same, then check the Python code in Omni-Agent AI.","inLanguage":"en","author":{"@type":"Person","@id":"https://majid-alsakani.github.io/majid-alsakani-portfolio/#majid","name":"Majid Al-Sakani","alternateName":["ماجد السكني","majid-alsakani"],"jobTitle":"Product & Software Engineer","url":"https://majid-alsakani.github.io/majid-alsakani-portfolio/","image":"https://avatars.githubusercontent.com/u/254464568?v=4","sameAs":["https://github.com/majid-alsakani","https://about.me/majidalsakni"],"address":{"@type":"PostalAddress","addressCountry":"YE"},"knowsAbout":["Python","FastAPI","Django","PostgreSQL","React","TypeScript","AI workflows","Arabic and English interfaces"]},"image":"https://majid-alsakani.github.io/majid-alsakani-portfolio/assets/projects/omni-command-center.webp","mainEntityOfPage":"https://majid-alsakani.github.io/majid-alsakani-portfolio/articles/average-order-value.html","datePublished":"2026-12-18","dateModified":"2026-12-18","citation":"https://github.com/majid-alsakani/omni-agent-ai/blob/29d9029c96050dbe5d260ce0f4139e9e8355eb73/backend/data_analysis.py#L202-L248","isPartOf":{"@type":"Blog","url":"https://majid-alsakani.github.io/majid-alsakani-portfolio/blog.html"}}</script>
+<script src="/majid-alsakani-portfolio/assets/js/order-study.js" defer></script>
+</head>
+<body><div class="wrap">
+<nav aria-label="Main">
+  <a class="name" href="/majid-alsakani-portfolio/"><img src="/majid-alsakani-portfolio/assets/brand/majid-mark.png" alt="" width="34" height="34">Majid Al-Sakani</a>
+  <div class="tabs"><a href="/majid-alsakani-portfolio/blog.html">Writing</a><a lang="ar" hreflang="ar" href="/majid-alsakani-portfolio/ar/articles/average-order-value.html">العربية</a></div>
+</nav>
+<main><article>
+<div class="landing">
+<header>
+<div class="kicker">Omni-Agent AI · Prototype study</div>
+<h1>How one invoice ID changed average order value <span>from 24 to 16</span></h1>
+<p>A shop has 48 in completed sales and a cancellation worth 12. Its report shows an average order of 24. Change just the second invoice ID and watch which numbers move.</p>
+<div class="by"><a rel="author" href="/majid-alsakani-portfolio/career/">Majid Al-Sakani</a> · <time datetime="2026-12-18">18 December 2026</time></div>
+</header>
+<section class="calc" aria-label="Order calculator">
+<table><caption>Sample CSV · One currency</caption>
+<thead><tr><th scope="col">Invoice</th><th scope="col">Qty</th><th scope="col">Unit price</th><th scope="col">Value</th></tr></thead>
+<tbody>
+<tr><td><bdi>A100</bdi></td><td>2</td><td>12</td><td>24</td></tr>
+<tr><td><bdi id="invoice">A100</bdi></td><td>1</td><td>6</td><td>6</td></tr>
+<tr><td><bdi>A101</bdi></td><td>3</td><td>6</td><td>18</td></tr>
+<tr class="credit"><td><bdi>C100</bdi></td><td><bdi dir="ltr">−1</bdi></td><td>12</td><td><bdi dir="ltr">−12</bdi></td></tr>
+</tbody></table>
+<div class="controls" hidden><button type="button" role="switch" aria-checked="false" id="split" aria-controls="invoice totals"><i aria-hidden="true"></i>Give the second line its own invoice</button></div>
+<div id="totals" aria-live="polite" aria-atomic="true">
+<div class="stats">
+<div><small>Net sales</small><b id="net">36</b></div>
+<div><small>Orders</small><b id="count">2</b></div>
+<div><small>Avg. order value</small><b id="mean">24</b></div>
+</div>
+<bdi class="formula" id="math" dir="ltr">48 ÷ 2 = 24</bdi>
+<p class="explain" id="result">The first two lines share an invoice ID, so they count as one order.</p>
+</div></section></div>
+<section class="notes">
+<div><span class="eyebrow">01 / Definition</span><h2>What does one row represent?</h2></div>
+<div><p>In the original file, invoice <code>A100</code> contains two lines worth 24 and 6. Invoice <code>A101</code> adds another 18. That gives the shop <strong>two completed orders worth 30 and 18</strong>. Dividing 48 by three would give the average line value of 16.</p>
+<p>Move the second line to <code>A102</code>. Now the three invoices are worth 24, 6 and 18. The very same 16 is a valid average order value because the number of distinct invoices changed.</p>
+<p>This is the check I want next to a dashboard metric. If someone asks why the average dropped, they can see whether the number of orders changed before drawing conclusions about customers.</p></div>
+</section>
+<section class="notes">
+<div><span class="eyebrow">02 / Implementation</span><h2>Where did the cancellation go?</h2></div>
+<div><p>In the version of Omni-Agent AI linked below, the Python method <code>_sales_agent</code> treats invoice IDs beginning with C or c as cancellations. The net includes their signed values. Here, <strong><bdi dir="ltr">48 − 12 = 36</bdi></strong>. The completed-order calculation excludes that cancellation from both the sum and the invoice count.</p>
+<p>This convention depends on the store’s export format. If a shop uses C for ordinary customer orders, or records refunds as positive numbers, these results would be misleading. I would first verify the invoice convention, missing IDs, quantity signs and currency.</p>
+<p>The browser recalculates this fixed example locally. I checked both versions of the sample against the Python analysis engine at revision <code>29d9029c9605</code>. All four rows are synthetic.</p>
+<details><summary>Inspect the original CSV and repeat the check</summary>
+<pre dir="ltr">InvoiceNo,Quantity,UnitPrice
+A100,2,12
+A100,1,6
+A101,3,6
+C100,-1,12</pre>
+<p>Run the original file through the CSV analysis in the linked revision. Then change only the second data row to <code>A102,1,6</code>. Compare <code>completed_orders</code>, <code>average_order_value</code>, <code>net_revenue</code>.</p></details>
+<div class="links"><a href="/majid-alsakani-portfolio/articles/four-rows.csv" download>Download original CSV ↓</a><a href="https://github.com/majid-alsakani/omni-agent-ai/blob/29d9029c96050dbe5d260ce0f4139e9e8355eb73/backend/data_analysis.py#L202-L248">Python source ↗</a><a href="/majid-alsakani-portfolio/case-studies/omni-agent-ai.html">Full case study ↗</a></div>
+</div></section>
+</article></main>
+<footer><span>© 2026 Majid Al-Sakani</span><a href="/majid-alsakani-portfolio/career/">Selected work</a><a href="/majid-alsakani-portfolio/contact.html?intent=engineering">Discuss a project</a></footer>
+</div></body></html>

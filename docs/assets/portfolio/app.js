@@ -133,7 +133,7 @@ const catalog=[
 const modal=$('#modal'),content=$('#content')
 const strings=all('[data-en]').map(el=>[el,el.textContent])
 const media=matchMedia('(prefers-reduced-motion: reduce)')
-let english=false,paused=media.matches,filter='all',expanded=false,timer,slideFrame,opened=-1
+let english=false,paused=media.matches,filter='all',expanded=new URLSearchParams(location.search).get('view')==='all',timer,slideFrame,opened=-1
 const t=(ar,en)=>english?en:ar
 const icon=k=>'<svg aria-hidden="true"><use href="#'+k+'"/></svg>'
 const url=p=>'/majid-alsakani-portfolio/assets/portfolio/'+p

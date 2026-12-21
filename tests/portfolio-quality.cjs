@@ -125,6 +125,17 @@ async function main(){
     await paths("article a, nav a");
     await shot(locale ? "invoice-mobile-ar" : "invoice-desktop-en");
   }
+  // Focus must not dismiss a mobile menu link before the click reaches it.
+  await page.setViewportSize({width:390,height:844});
+  await load("ar/career/?focus=ai");
+  await page.locator(".route-lang").click();
+  await page.waitForURL(base+"career/?focus=ai");
+  await page.locator(".route-menu summary").click();
+  await page.locator('.route-panel a[href$="/tools/"]').click();
+  await page.waitForURL(base+"tools/");
+  await page.locator(".route-menu summary").click();
+  await page.keyboard.press("Escape");
+  assert(!(await page.locator(".route-panel").isVisible()));
   assert.deepEqual(errors,[],"Browser script errors");assert.deepEqual(missing,[],"Missing local assets");
   const noJS=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844},reducedMotion:"reduce"});
   const staticPage=await noJS.newPage();await staticPage.goto(base+"projects/");assert.equal(await staticPage.locator(".projects-archive-card:visible").count(),14);assert(!(await staticPage.locator("[data-project-filter]").isVisible()));

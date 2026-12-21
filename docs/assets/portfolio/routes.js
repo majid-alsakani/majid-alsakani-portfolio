@@ -23,7 +23,7 @@
     }
   });
   for (const type of ['click','focusin']) document.addEventListener(type,event => {
-    if (!menu.contains(event.target) || event.target.closest('a')) menu.open = false;
+    if (!menu.contains(event.target) || (type === 'click' && event.target.closest('a'))) menu.open = false;
   });
   const alternate = document.querySelector('.route-lang');
   if (alternate.pathname.replace('/ar/','/') === location.pathname.replace('/ar/','/')) {

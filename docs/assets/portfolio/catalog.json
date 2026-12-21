@@ -1,0 +1,130 @@
+[
+  {
+    "id": "joobea-platform",
+    "ar": "جوبيا",
+    "en": "Joobea",
+    "tech": "Python · FastAPI · React · PostgreSQL",
+    "stars": 6,
+    "created": "2026-06-08"
+  },
+  {
+    "id": "omni-agent-ai",
+    "ar": "أومني إيجنت",
+    "en": "Omni-Agent AI",
+    "tech": "Python · FastAPI · LangGraph · CSV",
+    "stars": 6,
+    "created": "2026-04-14"
+  },
+  {
+    "id": "sini-alkhafif-app",
+    "ar": "صيني عالخفيف",
+    "en": "Sini Al-Khafif",
+    "tech": "HSK 1–9 · RTL",
+    "stars": 6,
+    "created": "2026-06-08"
+  },
+  {
+    "id": "athar-quran-platform",
+    "ar": "أثر",
+    "en": "Athar",
+    "tech": "TypeScript · RTL",
+    "stars": 3,
+    "created": "2026-08-19"
+  },
+  {
+    "id": "developer-roadmap",
+    "ar": "خارطة طريق المطوّر",
+    "en": "Developer Roadmap",
+    "tech": "JavaScript · i18n",
+    "stars": 7,
+    "created": "2026-08-01"
+  },
+  {
+    "id": "tidqom",
+    "ar": "تيدكوم",
+    "en": "Tidqom",
+    "tech": "AI · SEO · i18n",
+    "stars": 3,
+    "created": "2026-08-07"
+  },
+  {
+    "id": "qalam-arabic-interface-qa",
+    "ar": "قلم",
+    "en": "Qalam",
+    "tech": "HTML · RTL",
+    "stars": 4,
+    "created": "2026-08-25"
+  },
+  {
+    "id": "mizan-data-contract-lab",
+    "ar": "ميزان البيانات",
+    "en": "Mizan Data Lab",
+    "tech": "HTML · Web",
+    "stars": 2,
+    "created": "2026-08-25"
+  },
+  {
+    "id": "basira-accessibility-radar",
+    "ar": "بصيرة",
+    "en": "Basira",
+    "tech": "HTML · RTL",
+    "stars": 3,
+    "created": "2026-08-25"
+  },
+  {
+    "id": "signalroom",
+    "ar": "غرفة الإشارات",
+    "en": "SignalRoom",
+    "tech": "JavaScript · Web",
+    "stars": 3,
+    "created": "2026-08-25"
+  },
+  {
+    "id": "wasl-offline-knowledge-kit",
+    "ar": "وصل",
+    "en": "Wasl",
+    "tech": "HTML · Web",
+    "stars": 3,
+    "created": "2026-08-25"
+  },
+  {
+    "id": "codeproof-ai-review",
+    "ar": "مراجعة الكود",
+    "en": "CodeProof",
+    "tech": "HTML · Web",
+    "stars": 2,
+    "created": "2026-08-25"
+  },
+  {
+    "id": "contractpilot-api-guardian",
+    "ar": "توافق الواجهات البرمجية",
+    "en": "ContractPilot",
+    "tech": "HTML · Web",
+    "stars": 3,
+    "created": "2026-08-25"
+  },
+  {
+    "id": "tracebench-agent-evaluation-lab",
+    "ar": "تقييم الوكلاء",
+    "en": "TraceBench",
+    "tech": "HTML · Web",
+    "stars": 3,
+    "created": "2026-08-25"
+  },
+  {
+    "id": "envdoctor-configuration-contract",
+    "ar": "فاحص الإعدادات",
+    "en": "EnvDoctor",
+    "tech": "HTML · Web",
+    "stars": 3,
+    "created": "2026-08-25"
+  },
+  {
+    "id": "lockwatch-supply-chain-desk",
+    "ar": "مراجعة الحزم",
+    "en": "LockWatch",
+    "tech": "HTML · Web",
+    "stars": 3,
+    "created": "2026-08-25"
+  }
+]

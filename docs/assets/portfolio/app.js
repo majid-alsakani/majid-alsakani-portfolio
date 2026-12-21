@@ -1,5 +1,135 @@
 'use strict'
 const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),root=document.documentElement
+const catalog=[
+  {
+    "id": "joobea-platform",
+    "ar": "جوبيا",
+    "en": "Joobea",
+    "tech": "Python · FastAPI · React · PostgreSQL",
+    "stars": 6,
+    "created": "2026-06-08"
+  },
+  {
+    "id": "omni-agent-ai",
+    "ar": "أومني إيجنت",
+    "en": "Omni-Agent AI",
+    "tech": "Python · FastAPI · LangGraph · CSV",
+    "stars": 6,
+    "created": "2026-04-14"
+  },
+  {
+    "id": "sini-alkhafif-app",
+    "ar": "صيني عالخفيف",
+    "en": "Sini Al-Khafif",
+    "tech": "HSK 1–9 · RTL",
+    "stars": 6,
+    "created": "2026-06-08"
+  },
+  {
+    "id": "athar-quran-platform",
+    "ar": "أثر",
+    "en": "Athar",
+    "tech": "TypeScript · RTL",
+    "stars": 3,
+    "created": "2026-08-19"
+  },
+  {
+    "id": "developer-roadmap",
+    "ar": "خارطة طريق المطوّر",
+    "en": "Developer Roadmap",
+    "tech": "JavaScript · i18n",
+    "stars": 7,
+    "created": "2026-08-01"
+  },
+  {
+    "id": "tidqom",
+    "ar": "تيدكوم",
+    "en": "Tidqom",
+    "tech": "AI · SEO · i18n",
+    "stars": 3,
+    "created": "2026-08-07"
+  },
+  {
+    "id": "qalam-arabic-interface-qa",
+    "ar": "قلم",
+    "en": "Qalam",
+    "tech": "HTML · RTL",
+    "stars": 4,
+    "created": "2026-08-25"
+  },
+  {
+    "id": "mizan-data-contract-lab",
+    "ar": "ميزان البيانات",
+    "en": "Mizan Data Lab",
+    "tech": "HTML · Web",
+    "stars": 2,
+    "created": "2026-08-25"
+  },
+  {
+    "id": "basira-accessibility-radar",
+    "ar": "بصيرة",
+    "en": "Basira",
+    "tech": "HTML · RTL",
+    "stars": 3,
+    "created": "2026-08-25"
+  },
+  {
+    "id": "signalroom",
+    "ar": "غرفة الإشارات",
+    "en": "SignalRoom",
+    "tech": "JavaScript · Web",
+    "stars": 3,
+    "created": "2026-08-25"
+  },
+  {
+    "id": "wasl-offline-knowledge-kit",
+    "ar": "وصل",
+    "en": "Wasl",
+    "tech": "HTML · Web",
+    "stars": 3,
+    "created": "2026-08-25"
+  },
+  {
+    "id": "codeproof-ai-review",
+    "ar": "مراجعة الكود",
+    "en": "CodeProof",
+    "tech": "HTML · Web",
+    "stars": 2,
+    "created": "2026-08-25"
+  },
+  {
+    "id": "contractpilot-api-guardian",
+    "ar": "توافق الواجهات البرمجية",
+    "en": "ContractPilot",
+    "tech": "HTML · Web",
+    "stars": 3,
+    "created": "2026-08-25"
+  },
+  {
+    "id": "tracebench-agent-evaluation-lab",
+    "ar": "تقييم الوكلاء",
+    "en": "TraceBench",
+    "tech": "HTML · Web",
+    "stars": 3,
+    "created": "2026-08-25"
+  },
+  {
+    "id": "envdoctor-configuration-contract",
+    "ar": "فاحص الإعدادات",
+    "en": "EnvDoctor",
+    "tech": "HTML · Web",
+    "stars": 3,
+    "created": "2026-08-25"
+  },
+  {
+    "id": "lockwatch-supply-chain-desk",
+    "ar": "مراجعة الحزم",
+    "en": "LockWatch",
+    "tech": "HTML · Web",
+    "stars": 3,
+    "created": "2026-08-25"
+  }
+]
 const modal=$('#modal'),content=$('#content')
 const strings=all('[data-en]').map(el=>[el,el.textContent])
 const media=matchMedia('(prefers-reduced-motion: reduce)')
@@ -34,20 +164,24 @@ $('.share').onclick=async()=>{
  copyText(link,t('تم نسخ الرابط','Link copied'))
 }
 function displayGrid(){
- const rows=projects.filter(p=>filter==='all'||p[1]===filter)
- $('#grid').innerHTML=rows.slice(0,expanded?rows.length:6).map(p=>{
+ const q=$('#findwork').value.trim().toLowerCase()
+ const rows=projects.filter((p,i)=>(filter==='all'||p[1]===filter)&&[...p.slice(0,8),catalog[i].tech].join(' ').toLowerCase().includes(q))
+ $('#matches').textContent=rows.length?t('النتائج ','Results ')+rows.length:t('لا نتائج','No results')
+ const limit=(q||expanded||filter!=='all')?rows.length:4
+ $('#grid').innerHTML=rows.slice(0,limit).map(p=>{
  const i=projects.indexOf(p)
  return '<button class="tile" data-project="'+i+'"><span class="cover '+(p[10]?'mock':'fit')+'" style="--glow:'+(p[10]||'#103459')+';--deep:'+(p[11]||'#09213d')+'"><img loading="'+(i<3?'eager':'lazy')+'" alt="" src="'+photo(shots(p)[0])+'"></span><h3>'+nameOf(p)+'</h3><p>'+desc(p)+'</p></button>'
  }).join('')
- $('.more').hidden=rows.length<=6
+ $('.more').hidden=!!q||filter!=='all'||rows.length<=4
  $('.more').textContent=expanded?t('عرض أقل','Show less'):t('عرض كل المشاريع','See all projects')
  window.fx?.grid();all('[data-filter]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.filter===filter))
 }
 all('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;expanded=false;displayGrid()})
+$('#findwork').oninput=()=>{expanded=false;displayGrid()}
 $('.more').onclick=()=>{
  expanded=!expanded;displayGrid()
  if(!expanded)$('#works').scrollIntoView()
- else all('.tile')[6].focus({preventScroll:true})
+ else all('.tile')[4].focus({preventScroll:true})
 }
 $('#grid').onclick=e=>{const b=e.target.closest('.tile');if(b)showProject(+b.dataset.project)}
 $('#grid').addEventListener('pointermove',e=>{
@@ -82,6 +216,11 @@ function showProject(i){
  $('.shot').onclick=()=>{modal.classList.toggle('zoom');modal.scrollTop=0}
  all('.thumbs button').forEach((el,k)=>el.onclick=()=>changeShot(k-shotIndex))
  changeShot(0);openModal(nameOf(p));window.fx?.project(i)
+ const link=document.createElement('a')
+ link.className='record-link';link.href='/majid-alsakani-portfolio/'+(english?'':'ar/')+'portfolio/'+p[0]+'/'
+ link.textContent=t('التحدي والحل والنتيجة','Challenge, solution and outcome')+' ↗'
+ $('.info').append(link)
+ if(!paused) $('.detail').animate([{opacity:0,transform:'scale(.96)'},{opacity:1,transform:'scale(1)'}],{duration:360})
 }
 function stopModal(){modal.classList.remove('cinema','frozen');window.fx?.clearDemo();cancelAnimationFrame(slideFrame);opened=-1;modal.classList.remove('zoom');content.replaceChildren()}
 $('.close').onclick=()=>modal.close();modal.onclose=stopModal
@@ -140,9 +279,10 @@ const hues=[0,85,205,30,155]
 const labCtx=lab.getContext('2d'),sky=dust.getContext('2d')
 let draw=null,heroVisible=true,labVisible=false,raf=0,lastTime=0,scrollPart=0,dirty=true,live=false
 let hero,studio,labOverride=false
-function state(form){return{form,pitch:0,yaw:0,x:0,y:0,time:0,speed:1,light:0,drag:false}}
+function state(form){return{form,pitch:0,yaw:0,x:0,y:0,time:0,speed:1,light:0,finish:0,drag:false}}
 hero=state(0);studio=state(1)
-const fallback=[0,1,2].map(i=>{const im=new Image();im.onload=()=>run(true);im.src=url('k'+i+'.webp');return im})
+const fallback=[0,1,2].map(i=>{const im=new Image();im.onload=()=>run(true);return im})
+function loadFallback(){fallback.forEach((im,i)=>{if(!im.src)im.src=url('k'+i+'.webp')})}
 const particles=Array.from({length:240},()=>[Math.random(),Math.random(),Math.random(),Math.random()])
 function backdrop(time){
  if(!sky)return
@@ -166,7 +306,7 @@ function backdrop(time){
 }
 function params(s){
  const a=s.time,move=s===hero?scrollPart:0
- return {form:s.form,pitch:.14+s.pitch+.17*Math.sin(a*.55)+move*.65,yaw:-.31+s.yaw+.27*Math.sin(a*.37)+move*1.42,roll:.25+.102*a+move*1.12,phase:.3+a*.72,spread:-.13*move}
+ return {burst:s===hero&&!paused?Math.min(.995,Math.max(0,(move-.06)*1.62)):0,finish:s.finish,form:s.form,pitch:.14+s.pitch+.17*Math.sin(a*.55)+move*.65,yaw:-.31+s.yaw+.27*Math.sin(a*.37)+move*1.42,roll:.25+.102*a+move*1.12,phase:.3+a*.72,spread:-.13*move}
 }
 function render(s,dt){
  s.time+=dt*s.speed
@@ -181,10 +321,11 @@ function render(s,dt){
   const w=lab.width,h=lab.height
   labCtx.clearRect(0,0,w,h)
   if(draw)labCtx.drawImage(art,0,0,w,h)
-  else if(fallback[s.form].naturalWidth){
+  else if(s.form>=3){renderWire(labCtx,s,w,h)}
+  else if(fallback[s.form%3].naturalWidth){
    labCtx.save();labCtx.translate(w/2,h/2);labCtx.rotate(s.yaw+p.roll-.25)
-   labCtx.filter='hue-rotate('+hues[s.light]+'deg)'
-   labCtx.drawImage(fallback[s.form],-w*.48,-h*.48,w*.96,h*.96);labCtx.restore()
+   labCtx.filter='hue-rotate('+hues[s.light]+'deg) '+['','saturate(.6) brightness(.8)','contrast(1.6) brightness(1.2)'][s.finish]
+   labCtx.drawImage(fallback[s.form%3],-w*.48,-h*.48,w*.96,h*.96);labCtx.restore()
   }
  }
 }
@@ -193,7 +334,7 @@ function frame(stamp){
  raf=0
  if(document.hidden)return
  const dt=Math.min(.08,(stamp-lastTime)/1000)
- if(!dirty&&dt<1/34){run();return}
+ if(!dirty&&dt<1/(innerWidth<600?26:34)){run();return}
  lastTime=stamp
  if(labVisible&&(dirty||((!paused||labOverride)&&studio.speed)))render(studio,paused&&!labOverride?0:dt)
  if(heroVisible&&(dirty||!paused))render(hero,paused?0:dt)
@@ -201,7 +342,7 @@ function frame(stamp){
  if((!paused&&heroVisible||labVisible&&studio.speed>0&&(!paused||labOverride))&&!modal.open)run()
 }
 function fit(){
- const w=Math.max(460,Math.min(1120,Math.round(Math.max(stage.offsetWidth,lab.offsetWidth)*(devicePixelRatio||1)*1.12)))
+ const w=Math.max(440,Math.min(innerWidth<600?760:1120,Math.round(Math.max(stage.offsetWidth,lab.offsetWidth)*(devicePixelRatio||1)*1.12)))
  art.width=w;art.height=Math.round(w*11/12);lab.width=w;lab.height=art.height
  dust.width=Math.min(1550,Math.max(620,Math.round(dust.clientWidth*1.42)));dust.height=Math.round(dust.width*dust.clientHeight/Math.max(1,dust.clientWidth))||850
  trackScroll();run(true)
@@ -211,7 +352,7 @@ function trackScroll(){
  const box=stage.getBoundingClientRect(),r=lab.getBoundingClientRect()
  const old=heroVisible,oldLab=labVisible
  heroVisible=box.bottom>-90&&box.top<h;labVisible=r.bottom>0&&r.top<h
- scrollPart=paused?0:Math.min(1,y/Math.max(420,box.height))
+ scrollPart=paused?0:Math.min(1,Math.max(0,y-Math.max(0,y+box.top-h*.55))/Math.max(420,box.height))
  $('.progress').style.transform='scaleX('+Math.min(1,y/Math.max(1,root.scrollHeight-h))+')'
  const links=all('#nav a[href^="#"]'),cur=links.filter(a=>$(a.hash).getBoundingClientRect().top<=h*.36).pop()||links[0]
  links.forEach(a=>a===cur?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))
@@ -257,19 +398,20 @@ $('#home').onpointermove=e=>{
 }
 function changeShape(s,n){
  s.form=n
- if(s===hero)backup.src=fallback[n].src
+ if(s===hero&&!draw)backup.src=fallback[n].src
  if(!paused)(s===hero?stage:lab).animate?.([{scale:'.7',opacity:.3,rotate:'-24deg'},{scale:'1',opacity:1,rotate:'0deg'}],{duration:630,easing:'cubic-bezier(.18,.8,.22,1)'})
  selected();run(true)
 }
 all('[data-shape]').forEach(b=>b.onclick=()=>changeShape(hero,+b.dataset.shape))
 function selected(){
+ all('.finishes button').forEach((b,i)=>b.setAttribute('aria-pressed',i===studio.finish))
  all('[data-shape]').forEach((b,i)=>b.setAttribute('aria-pressed',hero.form===i))
  all('.choices button').forEach((b,i)=>b.setAttribute('aria-pressed',studio.form===i))
  all('.colors button').forEach((b,i)=>b.setAttribute('aria-pressed',studio.light===i))
  $('#speed').value=studio.speed;$('#rate').textContent=studio.speed+'×'
 }
 function controls(){
- const shapes=t(['عقدة','موجة','مدار'],['Knot','Wave','Orbit'])
+ const shapes=t(['عقدة','موجة','مدار','زهرة','حلزون'],['Knot','Wave','Orbit','Bloom','Helix'])
  const colors=t(['فيروزي','بنفسجي','برتقالي','أزرق','وردي'],['Teal','Violet','Orange','Blue','Pink'])
  all('[data-shape]').forEach((b,i)=>{b.setAttribute('aria-label',shapes[i]);b.title=shapes[i]})
  $('.choices').innerHTML=shapes.map(n=>'<button>'+n+'</button>').join('')
@@ -305,8 +447,9 @@ window.addEventListener('resize',fit)
 window.addEventListener('scroll',trackScroll,{passive:true})
 document.addEventListener('visibilitychange',()=>run(true))
 modal.addEventListener('close',()=>run(true))
-art.addEventListener('webglcontextlost',()=>{draw=null;live=false;backup.hidden=false;run(true)})
+art.addEventListener('webglcontextlost',()=>{draw=null;live=false;loadFallback();backup.src=fallback[hero.form].src;backup.hidden=false;run(true)})
 try{draw=knot(art)}catch{draw=null}
+if(!draw)loadFallback()
 language(root.lang==='en')
 document.fonts?.ready.then(fit)
 window.fx=createFX()

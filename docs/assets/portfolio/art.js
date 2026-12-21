@@ -16,6 +16,8 @@ vec3 curve(float u){
    p=vec3((2.24+.73*cos(n*u))*vec2(cos(u),sin(u)),1.32*sin(n*u));
    if(form>1.5)p=vec3((2.3+.68*cos(n*u))*vec2(cos(a),sin(a)),1.28*sin(n*u));
  }
+ if(form>2.5)p=vec3((2.1+.91*cos(6.*u))*vec2(cos(u),sin(u)),1.06*sin(6.*u));
+ if(form>3.5)p=vec3((2.12+.91*cos(3.*u))*vec2(cos(4.*u),sin(4.*u)),1.35*sin(3.*u));
  return p;
 }
 vec3 pt(vec2 v){
@@ -23,7 +25,7 @@ vec3 pt(vec2 v){
  vec3 p=curve(u);
  vec3 w=normalize(curve(u+.001)-curve(u-.001));
  vec3 e=normalize(cross(w,vec3(0.,0.,1.))), f=cross(e,w);
- float r=form<.5?.73:form<1.5?.89:.63;
+ float r=form>3.5?.37:form>2.5?.49:form<.5?.73:form<1.5?.89:.63;
  r*=1.+.075*cos(3.*a+u*3.+phase)-.035*cos(6.*a-2.*u);
  r+=.029*pow(.5+.5*cos(a*12.),6.);
  vec2 q=rot(2.*u+phase*.4)*vec2(cos(a)*1.04,sin(a)*.89);
@@ -45,11 +47,17 @@ const artFragment=`#version 300 es
 precision highp float;
 uniform float phase;
 uniform vec3 tint;
+uniform float finish,burst;
 in vec2 st;
 in vec3 P,N,T;
 out vec4 color;
 float strip(float a,float b){return exp(-a*a/(b*b));}
 void main(){
+ if(burst>0.) {
+  vec2 cell=floor(st*vec2(35.,18.));
+  float seed=fract(sin(dot(cell,vec2(12.9898,78.233)))*43758.5453);
+  if(seed<burst)discard;
+ }
  vec3 v=normalize(vec3(0,0,18)-P);
  vec3 n=normalize(N);
  float edge=1.-abs(dot(n,v));
@@ -80,6 +88,8 @@ void main(){
  float depth=smoothstep(-1.85,1.05,P.z);
  c*=.21+.79*depth;
  c+=.05*tint*pow(1.-depth,2.);
+ if(finish>.5)c=tint*(.14+.75*key)*(.35+.65*depth)+.14*broad+.12*edge;
+ if(finish>1.5)c=tint*(.04+.46*edge+.07*key)+chrome*.27+(.42+.4*tint)*pow(edge,3.)+.5*strip(j-.3,.045);
  color=vec4(c,1.);
 }`
 function knot(canvas){
@@ -105,7 +115,7 @@ function knot(canvas){
  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(tri),gl.STATIC_DRAW)
  gl.enable(gl.DEPTH_TEST)
  const locations={}
- for(const key of ['pitch','yaw','roll','phase','form','spread','tint'])locations[key]=gl.getUniformLocation(program,key)
+ for(const key of ['pitch','yaw','roll','phase','form','spread','tint','finish','burst'])locations[key]=gl.getUniformLocation(program,key)
  return function(params,tint){
    gl.viewport(0,0,canvas.width,canvas.height)
    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)

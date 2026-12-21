@@ -6,7 +6,7 @@ function createFX(){
  const ease=v=>{const q=clamp(v);return q*q*(3-2*q)}
  let size=1,tick=0,last=0,began=0,dirty=true,phase=0,active=0,hold=false,prev=false,pointer=null
  let sound,enabled=false
- const nodes=Array.from({length:139},(_,i)=>({
+ const nodes=Array.from({length:innerWidth<600?79:139},(_,i)=>({
   i,phi:i*2.399963,d:(i*37%137)/137,q:i*.618%1,
   code:['0','1','{}','/','>','<',';','()','[]','=','+'][i%11]
  }))
@@ -62,7 +62,7 @@ function createFX(){
   }
   const box=stage.getBoundingClientRect(),tech=$('.galaxy').getBoundingClientRect(),intro=(now-began)/2520
   const spinning=tech.top<innerHeight&&tech.bottom>0
-  const start=Math.max(26,scrollY+box.top+box.height*.32-innerHeight*.32)
+  const start=Math.max(16,scrollY+box.top-innerHeight*.55)
   const end=scrollY+$('#grid').getBoundingClientRect().top-Math.min(innerHeight*.31,252)
   const f=paused?0:clamp((scrollY-start)/Math.max(end-start,180))
   if(paused||scrollY>=18||!ctx)skipIntro=true
@@ -79,7 +79,7 @@ function createFX(){
    if(prev||moving||opening)ctx.clearRect(0,0,innerWidth,innerHeight)
    prev=moving||opening
    fx.hidden=!prev
-   const alpha=opening?ease((intro-.80)/.19):1-ease((f-.02)/.45)
+   const alpha=opening?ease((intro-.80)/.19):1-ease((f-.03)/.51)
    stage.style.opacity=alpha;dust.style.opacity=paused?1:1-ease(f/.65)
    if(prev)weave(box,opening?intro:1,f,now)
   }
@@ -88,7 +88,7 @@ function createFX(){
  function weave(box,intro,f,now){
   const cx=box.left+box.width*.5,cy=box.top+box.height*.5,w=box.width
   const launch=ease(intro/.36),scatter=ease((intro-.49)/.45),g=ease(f/.5),landing=ease((f-.52)/.47)
-  const covers=all('.tile .cover').slice(0,innerWidth<=740?1:innerWidth<=940?2:3).map(c=>c.getBoundingClientRect())
+  const covers=all('.tile .cover').slice(0,innerWidth<=740?1:2).map(c=>c.getBoundingClientRect())
   if(!covers.length||!w)return
   const path=blend(cy,Math.max(100,covers[0].top-110),g),width=Math.min(w*.72,innerWidth*.56)
   const spots=[]
@@ -116,7 +116,7 @@ function createFX(){
     y=blend(blend(q,ny,g),b.top+6+Math.sin(Math.PI*n.d)*10,l)
     x+=Math.sin(l*Math.PI)*(left?-1:1)*42
     r=(1.2+n.q*2.3)*(1+z*.45)
-    k=ease(f/.23)*(1-ease((f-.8)/.2))
+    k=ease(f/.14)*(1-ease((f-.8)/.2))
    }
    if(n.i<68&&intro===1){
     for(const v of spots){
@@ -128,7 +128,7 @@ function createFX(){
     spots.push({x,y})
    }
    ctx.globalAlpha=k*(.45+n.q*.55);ctx.fillStyle=n.i%4===0?'#f1ffff':'#4dfade'
-   if(intro<.2)ctx.fillText(n.code,x,y)
+   if(intro<.2||(intro===1&&n.i%5===0&&f<.78))ctx.fillText(n.code,x,y)
    else{
     ctx.beginPath();ctx.arc(x,y,r,0,6.29);ctx.fill()
     ctx.globalAlpha*=.17;ctx.beginPath();ctx.arc(x,y,r*2.8,0,6.29);ctx.fill()
@@ -155,14 +155,15 @@ function createFX(){
  function orbit(b){
   if(!b.width)return
   planets.forEach((el,i)=>{
-   const ang=i*Math.PI/3+phase,d=Math.sin(ang),x=Math.cos(ang)*b.width*.387,y=d*b.height*.332
-   el.style.transform='translate(-50%,-50%) translate3d('+x+'px,'+(y-.128*x)+'px,0) scale('+(1+d*.17)+')'
+   const ang=i*Math.PI/3+phase,d=Math.sin(ang),x=Math.cos(ang)*b.width*.387,y=d*b.height*.345
+   el.style.transform='translate(-50%,-50%) translate3d('+x+'px,'+(y-.128*x)+'px,0) scale('+(1+d*.25)+')'
    el.style.zIndex=String(Math.round(15+10*d))
   })
  }
  function choose(i){
   active=i;const a=stack[i]
   $('#techDetail').innerHTML='<h3 style="color:'+a[1]+'">'+a[0]+'</h3><p>'+t(a[2],a[3])+'</p>'
+  document.dispatchEvent(new CustomEvent('stackchange',{detail:i}))
   planets.forEach((b,k)=>b.setAttribute('aria-pressed',i===k))
  }
  planets.forEach((b,i)=>{b.onclick=()=>choose(i);b.onfocus=()=>{hold=true;choose(i)};b.onblur=()=>{hold=false;wake()}})

@@ -1,0 +1,50 @@
+.jump-main{position:absolute;top:-100px}.jump-main:focus{top:0;background:var(--bg);z-index:100}
+.tools{gap:1rem}#theme{font:20px Arial;width:32px;height:36px}
+.pathways{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 2rem;border-block:1px solid var(--line);padding:18px 0;color:var(--muted);font:500 .94rem/1.8 var(--h)}
+.pathways a:hover{color:var(--a)}
+.legacy{--cinema-bg:var(--bg);--cinema-blue-pale:var(--a);--signal:var(--a);--hot:var(--a);--cinema-max:1370px;color:var(--cinema-ink);font:400 1rem/1.7 Plex,Arial,sans-serif;overflow:clip}
+.legacy .cine-shell{width:min(90%,82rem);padding:0;margin:auto}
+.legacy .film-panel{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4%;padding-block:60px;border-top:1px solid var(--line)}
+.legacy .film-panel .hero-copy{margin:0!important;padding:0!important}
+.legacy .film-panel .cine-title{font:600 clamp(24px,3vw,44px)/1.45 var(--h)!important;letter-spacing:normal}
+.legacy .film-panel .hero-card{display:none}
+.legacy .film-panel .hero-visual{aspect-ratio:16/10;width:100%;min-height:0;position:relative;border-radius:18px;border:1px solid var(--line);background:#06101b}
+.legacy .film-panel .film-cover,.legacy .film-panel .hero-reel{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:1;z-index:1;display:block}
+.legacy .hero-reel:not([data-playing]),.legacy .hero-reel[data-playing]~.film-cover{display:none!important}
+.legacy .hero-visual .hero-reel-label{position:absolute;bottom:4px}
+.legacy .hero-visual:before,.legacy .hero-visual:after{display:none}
+.legacy .signal-audio-toggle{margin-top:10px}
+.legacy .cine-button.primary{background:var(--a);color:var(--bg)}
+.legacy .cine-button{font-size:.94rem}
+.legacy .cine-cta{margin-block:40px}
+.legacy header{position:static;background:none}
+.legacy p{color:var(--cinema-muted)}
+.legacy svg{width:revert;height:revert;stroke:revert}
+.legacy .cine-actions{flex-wrap:wrap}
+.legacy .project-index,.legacy .proof-brief,.legacy .home-evidence-v3,.legacy .cine-writing{margin-inline:auto}
+.legacy h2,.legacy h3{font-family:var(--h)}
+html[data-theme=light]{--bg:#f5fafb;--a:#00735e;--line:#133d4b2e;--muted:#425769;color-scheme:light;color:#081929}
+[data-theme=light] body>header,[data-theme=light] #nav{background:#f5fafb;color:#12324a}
+[data-theme=light] .brand img{filter:brightness(.46)}
+[data-theme=light] #home{background:radial-gradient(ellipse at 36% 40%,#bcefe8,transparent 64%)}
+html[data-theme=light] #home h1{color:#081929;background:none}
+[data-theme=light] :is(.intro p,.hello,.pdf,main>.block p,.filters button,.social a,.lang,.menu){color:#183548}
+[data-theme=light] :is(.workbench,.lab,.console,.tile,.core,.galaxy,dialog,.notice){--a:#47eed2;--muted:#c3d5de;--line:#ffffff32;color:#f5f9ff;background:#091a2c}
+[data-theme=light] :is(.workbench,.lab,.tile) p{color:#d7e4ed}
+[data-theme=light] .btn.primary{color:white}
+[data-theme=light] :is(.lab,.workbench,dialog) .btn.primary{color:#06101b}
+[data-theme=light] .outline{border-color:#72918e}
+@media(max-width:1180px){#nav{gap:.85rem;font-size:.96rem}.tools{gap:.65rem}.bar{width:94%}}
+@media(max-width:1020px){.contact span{display:none}.contact{padding:.6rem}}
+@media(max-width:940px){#nav.open{max-height:80dvh;overflow:auto;gap:.22rem}}
+@media(max-width:800px){.legacy .film-panel{grid-template-columns:1fr;gap:28px;padding-block:36px}.pathways{gap:.7rem 1.25rem;font-size:.84rem}.legacy .cine-shell{width:91%}}
+@media(max-width:430px){.tools{gap:.38rem}.bar .brand{gap:.38rem;font-size:.77rem}.bar .brand img{width:2.1rem}.tools .contact{display:none}.tools .lang{font-size:.85rem}.tools .lang svg{display:none}}
+.legacy .film-topics{color:var(--cinema-muted);font-size:.92rem}
+.film-topics strong{display:block;color:var(--a);font:600 .79rem/2 var(--h)}
+.legacy .film-panel .signal-audio-toggle span{display:inline}
+.legacy .link-arrow{width:1rem;height:1rem}
+[data-theme=light] .btn.primary{color:#06101b}
+[data-theme=light] .console{border-radius:24px;padding:5px 8px}
+[data-theme=light] .filters button[aria-pressed=true]{background:#cef3ec;border-color:#007962}
+[data-theme=light] .intro .pdf,[data-theme=light] .filters button{color:#084e49}
+[data-theme=light] .intro .showreel svg{color:#007962}

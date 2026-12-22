@@ -145,3 +145,55 @@ body .vDock button.vAsk{border:1px solid var(--vLine)}
 .vChat form input{font-size:16px}
 html[data-theme=light] #techDetail h3{color:var(--vA)!important}
 .vLite::view-transition-group(root){animation:none}
+/* Local portfolio assistant */
+body dialog.vChat{width:min(94vw,540px);height:min(675px,90dvh);max-height:92dvh;padding:0;overflow:hidden}
+body dialog.vChat[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto;gap:0}
+.vChat .vChatHead{font-size:19px;padding:14px 18px;flex-wrap:nowrap;border-bottom:1px solid var(--vLine);background:var(--vBg)}
+.vChatHead strong{margin-inline-end:auto}
+.vChatHead .vReset{font-size:14px;width:auto;color:var(--vA);padding-inline:6px}
+.vChat .vLog{position:relative;max-height:none;min-height:0;padding:16px 20px;overscroll-behavior:contain;scroll-padding:12px}
+.vChat .vWelcome{padding:22px 0 10px}
+.vChat .vWelcome strong{font-size:24px}
+.vChat .vWelcome p{color:var(--vSoft);line-height:1.85;margin-top:10px}
+.vChat .vQuery{background:var(--vA);color:var(--vBg);text-align:start;width:fit-content;max-width:90%;border-radius:16px;padding:8px 14px;margin:14px 0 12px;margin-inline-start:auto}
+.vChat .vQuery:first-child{margin-top:0}
+.vChat .vResponse{line-height:1.8;border:1px solid var(--vLine);font-size:16px;padding:14px 16px;margin-bottom:20px}
+.vChat .vSources{display:flex;flex-wrap:wrap;gap:6px 14px;margin:9px 0 4px;border-top:1px solid var(--vLine);padding-top:9px}
+.vChat .vSources a{margin:0}
+.vChat .vSources a:hover{text-decoration:underline}
+.vChat .vChips{padding:12px 18px 0;gap:6px}
+.vChat .vChips button{font-size:14px;min-height:36px;background:var(--vBg);padding:6px 12px}
+.vChat form{margin:14px 18px 6px}
+.vChat form input{padding:10px 12px;min-height:48px}
+.vChat>small{text-align:center;font-size:13px;color:var(--vSoft);padding:4px 12px 13px}
+html[data-theme=light] .vChatHead img{filter:brightness(.45)}
+@media(max-width:520px){
+ body dialog.vChat{height:90dvh}
+ .vChat .vChatHead{font-size:16px;padding:10px 12px;gap:6px}
+ .vChat .vChatHead img{width:29px}
+ .vChat .vLog{padding:12px}
+ .vChat .vChips{padding:10px 12px 0}
+ .vChat .vChips button{font-size:13px;padding:5px 9px}
+ .vChat form{margin-inline:12px}
+ .vChat .vReset{font-size:13px}
+ .vChat>small{font-size:12px}
+}
+@media(max-height:550px){
+ .vChat .vChips,.vChat>small{display:none}
+ .vChat .vChatHead{padding-block:4px}
+ .vChat form{margin-block:6px}
+}
+@media(min-height:551px){
+ body dialog.vChat[open]:has(.vWelcome){grid-template-rows:auto auto minmax(0,1fr) auto auto}
+ .vChat:has(.vWelcome) .vChips{display:grid;grid-template-columns:1fr 1fr;align-content:center;gap:10px;padding:14px 20px;overflow:auto}
+ .vChat:has(.vWelcome) .vChips button{height:100%;min-height:56px;padding:9px 12px;border-radius:14px;line-height:1.45;text-align:start;justify-content:space-between;gap:5px}
+ .vChat:has(.vWelcome) .vChips button:after{content:'↗';color:var(--vA)}
+ [dir=rtl] .vChat:has(.vWelcome) .vChips button:after{content:'↖'}
+ .vChat:has(.vWelcome) .vChips button:hover{border-color:var(--vA)}
+ .vChat .vWelcome{padding:8px 0}
+}
+@media(min-height:551px) and (max-height:730px){
+ .vChat:has(.vWelcome) .vChips{align-content:start;gap:6px;padding:5px 12px}
+ .vChat:has(.vWelcome) .vChips button{min-height:41px;padding-block:5px}
+ .vChat .vWelcome p{font-size:14px;line-height:1.45}
+}

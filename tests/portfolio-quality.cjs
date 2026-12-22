@@ -142,6 +142,11 @@ async function main(){
     await page.locator(".vChat input").fill("Joobea");
     await page.locator(".vChat form button").click();
     assert.equal(await page.locator(".vResponse a").first().getAttribute("href"),prefix+locale+"portfolio/joobea-platform/");
+    await page.locator(".vChat input").fill(locale ? "وش تقنياته؟" : "Tech stack");
+    await page.locator(".vChat input").press("Enter");
+    assert.match(await page.locator(".vResponse").last().innerText(), /PostgreSQL/);
+    await page.locator(".vReset").click();
+    assert.equal(await page.locator(".vResponse").count(),0);
     await page.keyboard.press("Escape");
     await page.locator(".vAudience button").nth(3).click();
     assert.equal(await page.locator(".vGuide + section").getAttribute("id"),"codeLab");

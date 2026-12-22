@@ -147,15 +147,16 @@ function createFX(){
   ['Django','#6fe5b8','لتنظيم بيانات التطبيق وصلاحيات المستخدمين من الخادم.','For managing application data and permissions on the server.'],
   ['PostgreSQL','#76beff','لربط السجلات، مثل طلبات التوظيف والفرص، والاستعلام عنها.','For querying related records such as job openings and applications.'],
   ['TypeScript','#80adff','لتحديد شكل البيانات بين الواجهة والخادم واكتشاف أخطاء الأنواع مبكرًا.','For defining shared data shapes and catching mismatched types early.'],
+  ['AI','#47eed2','تحليل السير الذاتية ومراجعة نتائج وكلاء الذكاء الاصطناعي.','CV analysis and review of AI agent decisions.'],
   ['FastAPI','#33e4c8','لاستقبال الطلبات والتحقق من المدخلات في خدمات بايثون، مثل أومني إيجنت.','For receiving requests and validating inputs in Python services like Omni-Agent.']
  ]
  const galaxy=$('.galaxy')
- $('.orbits').innerHTML=stack.map(([name,c])=>'<button style="--tone:'+c+'" aria-label="'+name+'" title="'+name+'"><svg viewBox="0 0 24 24"><path d="'+techGlyphs[name.toLowerCase()]+'"/></svg></button>').join('')
+ $('.orbits').innerHTML=stack.map(([name,c])=>'<button style="--tone:'+c+'" aria-label="'+name+'" title="'+name+'"><svg viewBox="0 0 24 24"><path d="'+(techGlyphs[name.toLowerCase()]||'M1 20 7 4h3l6 16h-4l-1-4H6l-1 4Zm6-7h3l-1.5-5ZM18 4h4v16h-4Z')+'"/></svg></button>').join('')
  const planets=all('.orbits button')
  function orbit(b){
   if(!b.width)return
   planets.forEach((el,i)=>{
-   const ang=i*Math.PI/3+phase,d=Math.sin(ang),x=Math.cos(ang)*b.width*.387,y=d*b.height*.345
+   const ang=i*2*Math.PI/stack.length+phase,d=Math.sin(ang),x=Math.cos(ang)*b.width*.387,y=d*b.height*.345
    el.style.transform='translate(-50%,-50%) translate3d('+x+'px,'+(y-.128*x)+'px,0) scale('+(1+d*.25)+')'
    el.style.zIndex=String(Math.round(15+10*d))
   })

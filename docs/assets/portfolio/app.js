@@ -133,7 +133,7 @@ const catalog=[
 const modal=$('#modal'),content=$('#content')
 const strings=all('[data-en]').map(el=>[el,el.textContent])
 const media=matchMedia('(prefers-reduced-motion: reduce)')
-let english=false,paused=media.matches,filter='all',expanded=new URLSearchParams(location.search).get('view')==='all',timer,slideFrame,opened=-1
+let english=false,paused=media.matches||root.classList.contains("vLite"),filter='all',expanded=new URLSearchParams(location.search).get('view')==='all',timer,slideFrame,opened=-1
 const t=(ar,en)=>english?en:ar
 const icon=k=>'<svg aria-hidden="true"><use href="#'+k+'"/></svg>'
 const url=p=>'/majid-alsakani-portfolio/assets/portfolio/'+p
@@ -219,7 +219,7 @@ function showProject(i){
  const link=document.createElement('a')
  link.className='record-link';link.href='/majid-alsakani-portfolio/'+(english?'':'ar/')+'portfolio/'+p[0]+'/'
  link.textContent=t('التحدي والحل والنتيجة','Challenge, solution and outcome')+' ↗'
- $('.info').append(link)
+ $('.info').append(link);window.projectFilm?.(i)
  if(!paused) $('.detail').animate([{opacity:0,transform:'scale(.96)'},{opacity:1,transform:'scale(1)'}],{duration:360})
 }
 function stopModal(){modal.classList.remove('cinema','frozen');window.fx?.clearDemo();cancelAnimationFrame(slideFrame);opened=-1;modal.classList.remove('zoom');content.replaceChildren()}
@@ -354,7 +354,7 @@ function trackScroll(){
  heroVisible=box.bottom>-90&&box.top<h;labVisible=r.bottom>0&&r.top<h
  scrollPart=paused?0:Math.min(1,Math.max(0,y-Math.max(0,y+box.top-h*.55))/Math.max(420,box.height))
  $('.progress').style.transform='scaleX('+Math.min(1,y/Math.max(1,root.scrollHeight-h))+')'
- const links=all('#nav a[href^="#"]'),cur=links.filter(a=>$(a.hash).getBoundingClientRect().top<=h*.36).pop()||links[0]
+ const links=all('#nav a[href^="#"]').sort((a,b)=>$(a.hash).getBoundingClientRect().top-$(b.hash).getBoundingClientRect().top),cur=links.filter(a=>$(a.hash).getBoundingClientRect().top<=h*.36).pop()||links[0]
  links.forEach(a=>a===cur?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))
  if(old!==heroVisible||oldLab!==labVisible)run(true)
 }
@@ -366,7 +366,7 @@ function setMotion(){
  trackScroll();run(true)
 }
 $('.pause').onclick=()=>{labOverride=false;paused=!paused;setMotion()}
-media.addEventListener?.('change',()=>{labOverride=false;paused=media.matches;setMotion()})
+media.addEventListener?.('change',()=>{labOverride=false;paused=media.matches||root.classList.contains("vLite");setMotion()})
 function wireSpin(el,s){
  let start=null
  el.addEventListener('pointerdown',e=>{
@@ -448,7 +448,7 @@ window.addEventListener('scroll',trackScroll,{passive:true})
 document.addEventListener('visibilitychange',()=>run(true))
 modal.addEventListener('close',()=>run(true))
 art.addEventListener('webglcontextlost',()=>{draw=null;live=false;loadFallback();backup.src=fallback[hero.form].src;backup.hidden=false;run(true)})
-try{draw=knot(art)}catch{draw=null}
+try{if(!root.classList.contains("vLite"))draw=knot(art)}catch{draw=null}
 if(!draw)loadFallback()
 language(root.lang==='en')
 document.fonts?.ready.then(fit)

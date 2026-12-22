@@ -136,6 +136,24 @@ async function main(){
   await page.locator(".route-menu summary").click();
   await page.keyboard.press("Escape");
   assert(!(await page.locator(".route-panel").isVisible()));
+  for (const locale of ["ar/",""]) {
+    await load(locale);
+    await page.locator(".vAsk").click();
+    await page.locator(".vChat input").fill("Joobea");
+    await page.locator(".vChat form button").click();
+    assert.equal(await page.locator(".vResponse a").first().getAttribute("href"),prefix+locale+"portfolio/joobea-platform/");
+    await page.keyboard.press("Escape");
+    await page.locator(".vAudience button").nth(3).click();
+    assert.equal(await page.locator(".vGuide + section").getAttribute("id"),"codeLab");
+    await page.locator(".vAudience button").first().click();
+    await page.locator(".tile").first().click();
+    await page.locator(".vCompare summary").click();
+    assert.equal(await page.locator(".vPair strong").count(),2);
+    await page.keyboard.press("Escape");
+    await page.locator(".vSkill button").filter({hasText:"AI"}).click();
+    assert(await page.locator("#techDetail a").count()>=2);
+    await width();
+  }
   assert.deepEqual(errors,[],"Browser script errors");assert.deepEqual(missing,[],"Missing local assets");
   const noJS=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844},reducedMotion:"reduce"});
   const staticPage=await noJS.newPage();await staticPage.goto(base+"projects/");assert.equal(await staticPage.locator(".projects-archive-card:visible").count(),14);assert(!(await staticPage.locator("[data-project-filter]").isVisible()));

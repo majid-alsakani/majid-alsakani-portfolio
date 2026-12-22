@@ -1,0 +1,147 @@
+@font-face{font-family:VText;src:url(fonts/IBMPlexSansArabic600.woff2);font-display:swap}
+:root{--vInk:#f5f9ff;--vBg:#06101b;--vPanel:#0d1c2b;--vA:#47eed2;--vSoft:#afc1d1;--vLine:#243a49}
+html[data-theme=light]{--vInk:#0a1d2c;--vBg:#f5fafb;--vPanel:#fff;--vA:#006c5f;--vSoft:#465f71;--vLine:#c8dcdf}
+#vTop{position:absolute;top:0}
+:is(.vDock,.vChat,.vFoot,.vCrumb,.vAudience,.vGuide,.vRelated,.vFilm,.vSkill,:where(#vLost)),:is(.vDock,.vChat,.vFoot,.vCrumb,.vAudience,.vGuide,.vRelated,.vFilm,.vSkill,:where(#vLost)) *{box-sizing:border-box}
+:is(.vDock,.vChat,.vFoot,.vCrumb,.vAudience,.vGuide,.vRelated,.vFilm,.vSkill,:where(#vLost)){
+ font:normal 16px/1.6 VText,Arial,sans-serif;color:var(--vInk);letter-spacing:0;overflow-wrap:anywhere;text-transform:none
+}
+:is(.vDock,.vChat,.vFoot,.vAudience,.vFilm,.vSkill,:where(#vLost)) button{
+ display:inline-flex;align-items:center;justify-content:center;color:inherit;font:inherit;letter-spacing:0;cursor:pointer;border:0;background:none;padding:0;margin:0;width:auto;min-width:0;min-height:40px;text-transform:none
+}
+:is(.vDock,.vChat,.vFoot,.vCrumb,.vGuide,.vRelated,:where(#vLost)) a{color:inherit;text-decoration:none}
+body :is(.vDock,.vChat,.vFoot,.vCrumb,.vGuide,.vRelated,.vAudience,.vSkill,.vFilm) :is(a,button,summary,input):focus-visible{outline:2px solid var(--vA);outline-offset:3px}
+body :is(.vAudience,.vGuide,.vFoot button,.vFilm *)[hidden]{display:none}
+.vAudience,.vGuide,.vAudience>div,.vRelated,.vSkill,.vFoot>div,.vFoot a,.vCrumb,.vChatHead,.vChips,.vChat form,#vLost>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.vAudience{justify-content:center;margin-block:14px 18px;gap:20px;color:var(--vSoft);font-size:15px}
+.vAudience>div{padding:5px;border:1px solid var(--vLine);border-radius:32px;background:var(--vPanel);gap:4px}
+.vAudience button,.vSkill button,.vChips button{padding:6px 16px;border-radius:24px;transition:background .22s,color .22s}
+.vAudience button[aria-pressed=true],.vSkill button[aria-pressed=true],.vChat form button,.vFilm .vPlay,#vLost a{background:var(--vA);color:var(--vBg)}
+.vGuide{border:1px solid var(--vLine);padding:24px;border-radius:20px;background:var(--vPanel);margin-block:32px}
+.vGuide>div{margin-inline-end:auto}
+.vGuide h2{font-size:1.45rem;line-height:1.6}
+.vGuide p{color:var(--vSoft)}
+.vGuide a,.vRelated a,.vChat .vResponse a,.vCrumb a,.vFoot .vLow,.vFoot .vTop{color:var(--vA)}
+.vSkill{gap:7px;margin:12px auto 22px}
+.vSkill button,.vChips button{border:1px solid var(--vLine);padding:5px 13px;font-size:14px}
+.vCrumb,.vFoot>div,.vRelated{width:min(92%,1280px);margin-inline:auto}
+.vCrumb{font-size:14px;padding-top:20px;color:var(--vSoft);gap:9px}
+.vCrumb span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:min(100%,52ch);min-width:0;flex:1}
+.vRelated{gap:14px 28px;padding-block:28px;border-top:1px solid var(--vLine)}
+.vFoot{background:var(--vPanel);border-top:1px solid var(--vLine)}
+.vFoot>div{padding-block:24px;gap:12px 24px;font-size:15px;color:var(--vSoft)}
+.vFoot a:first-child{margin-inline-end:auto;color:var(--vInk)}
+[data-theme=light] .vFoot img{filter:brightness(.5)}
+.vRead{position:fixed;inset:0 0 auto;height:3px;pointer-events:none;background:var(--vA);transform-origin:left;z-index:500}
+[dir=rtl] .vRead{transform-origin:right}
+.vDock{position:fixed;inset:auto 22px 22px auto;z-index:280}
+[dir=rtl] .vDock{left:22px;right:auto}
+.vDock a{display:none}
+.vDock button.vAsk{background:var(--vPanel);border:1px solid var(--vA);color:var(--vA);padding:10px 18px;gap:10px;border-radius:30px;box-shadow:0 8px 32px #00112230}
+.vDock svg{stroke:currentColor;fill:none;width:21px;height:21px}
+body:has(.route-menu[open],#nav.open) .vDock{visibility:hidden}
+body dialog.vChat{position:fixed;inset:0;margin:auto;background:var(--vPanel);border:1px solid var(--vLine);padding:22px;border-radius:23px;width:min(92vw,510px);height:auto;max-height:88dvh;max-width:none;color:var(--vInk);box-shadow:0 28px 100px #00122155;overflow:auto}
+.vChat::backdrop{background:#010911b8;backdrop-filter:blur(5px)}
+.vChatHead{justify-content:space-between;font-size:22px}
+.vChatHead button{font-size:28px;width:42px;border-radius:12px;background:var(--vBg)}
+.vChat p{font:inherit;color:inherit;margin:0}
+.vChat>p{margin:8px 0 16px;color:var(--vSoft);font-size:15px}
+.vChips{gap:6px}
+.vChat form{margin-top:15px;flex-wrap:nowrap}
+.vChat form input{font:inherit;flex:1;min-width:0;background:var(--vBg);border:1px solid var(--vLine);border-radius:12px;color:var(--vInk);padding:11px}
+.vChat form button,.vFilm .vPlay,#vLost :is(a,button){border-radius:12px;padding:10px 18px;gap:6px}
+.vLog{max-height:36dvh;overflow:auto;scrollbar-width:thin}
+.vLog .vQuery{margin-top:16px;text-align:end;color:var(--vA)}
+.vResponse{padding:14px;background:var(--vBg);border-radius:14px;margin-top:6px}
+.vResponse a{display:inline-block;margin:10px 12px 0 0;font-size:15px}
+#home .pdf+.pdf{margin-inline-start:14px}
+#home .vCV{color:var(--vA)}
+.artZone .vMesh{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(#47eed232 1px,transparent 1px),linear-gradient(90deg,#47eed232 1px,transparent 1px);background-size:34px 34px;mask-image:radial-gradient(circle at var(--vx,50%) var(--vy,50%),black,transparent 55%)}
+#grid .tile .cover{background:radial-gradient(ellipse at 45% 0%,color-mix(in srgb,var(--tone) 28%,#0a1828),#091622 92%);perspective:960px}
+#grid .vDevice,#grid .vPhone{display:block;position:absolute;box-sizing:border-box;direction:ltr;background:#101720;border:1px solid #889bae;border-radius:10px;box-shadow:0 14px 26px #0008,inset 0 0 0 3px #050a10;transition:transform .55s}
+#grid .vDevice{inset:10% 15% 14% 10%;transform:rotateY(8deg) rotateX(2deg);transform-style:preserve-3d}
+#grid .vDevice:after{content:"";position:absolute;inset:100% -6% auto;height:4%;background:linear-gradient(#d6e2f2,#687689);border-radius:2px 2px 12px 12px;transform:rotateX(-20deg);transform-origin:top}
+#grid .vPhone{inset:auto 6% 8% auto;height:64%;aspect-ratio:.51;transform:rotateY(-12deg) rotateZ(4deg);border-radius:13px;overflow:hidden}
+#grid .vPhone:after{content:"";position:absolute;width:30%;left:35%;top:5px;height:5px;border-radius:5px;background:#050a10}
+#grid .tile .cover :is(.vDevice,.vPhone) :is(img,video){position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);border-radius:6px;scale:1;object-fit:cover;object-position:top center;box-shadow:none}
+#grid .tile .cover .vPhone img{border-radius:9px}
+#grid .tile .cover:after{display:none}
+#grid .tile:hover .vDevice{transform:rotateY(0) translateY(-2%)}
+#grid .tile:hover .vPhone{transform:rotateY(0) translateX(8%)}
+#grid .tile .cover .vDevice video{opacity:0;transition:opacity .35s;object-fit:contain;background:black}
+#grid .tile .cover .vDevice video.vPlaying{opacity:1}
+.vPreview{position:absolute;bottom:5%;inset-inline-end:auto;left:4%;color:#fff;background:#06101bea;line-height:1.6;border-radius:18px;padding:3px 10px;font:14px VText;z-index:3}
+.vFilm{border-block:1px solid var(--vLine);padding:18px 0;margin:22px 0}
+.vFilm small{display:inline-block;color:var(--vSoft);padding:8px;font:14px VText}
+.vMovie{width:100%;max-height:54vh;display:block;border-radius:14px;background:#030b11;margin:10px auto}
+.vCompare summary{padding-top:16px;cursor:pointer;color:var(--vA)}
+.vPair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px auto}
+.vPair>div{background:var(--vPanel);padding:15px;border-radius:16px;border:1px solid var(--vLine)}
+.vPair p{font:inherit;color:var(--vSoft);margin-top:5px}
+#vLost{text-align:center;max-width:700px;margin:12vh auto;padding:32px 12px}
+#vLost b{display:block;color:var(--vA);font:700 clamp(90px,16vw,170px)/1.12 monospace}
+#vLost>div{justify-content:center;margin-top:28px}
+#vLost code{display:block;direction:ltr;color:var(--vSoft);margin:22px}
+#vLost button{border:1px solid var(--vLine)}
+@media(hover:hover){.vChat button:hover,.vAudience button:hover,.vSkill button:hover,.vDock button:hover{box-shadow:inset 0 0 0 1px var(--vA)}.vFoot a:hover,.vRelated a:hover{text-decoration:underline}}
+@media(max-width:760px){
+ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))!important}
+ html{scroll-padding-bottom:80px}
+ .vAudience{gap:8px;margin:18px auto}
+ .vAudience>div{width:100%;justify-content:center;gap:3px;border-radius:18px}
+ .vAudience button{padding:6px 8px;font-size:14px}
+ .vDock,[dir=rtl] .vDock{display:flex;position:fixed;inset:auto 0 0;width:100%;background:var(--vBg);border-top:1px solid var(--vLine);padding:6px 3px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px #00102012}
+ .vDock a,.vDock button.vAsk{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:13px/1.45 VText;white-space:nowrap;padding:4px 1px;border:none;box-shadow:none;min-height:48px}
+ .vDock button.vAsk{border-radius:14px;flex:1.45}
+ .vFoot>div{gap:16px}
+ .vFoot a:first-child{width:100%}
+ .vCrumb{font-size:13px;gap:6px}
+ .vPair{grid-template-columns:1fr}
+ .vPreview{font-size:12px}
+ .vSkill{justify-content:center}
+ .vSkill button{font-size:13px;padding:4px 9px}
+ body dialog.vChat{padding:15px}
+ .vChat form input{width:100%}
+ #home .pdf+.pdf{margin-inline-start:6px}
+}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.vLite):not(.still) .vChat[open],html:not(.vLite) #vLost b{animation:vRise .38s ease-out}
+ @keyframes vRise{from{opacity:0;transform:translateY(12px)}}
+ ::view-transition-group(root){animation-duration:.23s}
+}
+@media(prefers-reduced-motion:reduce){::view-transition-group(root),::view-transition-new(root),::view-transition-old(root){animation:none!important}#grid .tile .cover *{transition:none!important}}
+.vLite *,.vLite *::before,.vLite *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;backdrop-filter:none!important}
+.vLite .vMesh,.vLite .cine-grain,.vLite .beam{display:none}
+@media print{.vDock,.vFoot,.vRead,.vCrumb,.vRelated,.vFilm,.vAudience{display:none!important}body{padding:0!important}}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.vLite) body[data-route] main{animation:vEnter .28s ease-out}
+ @keyframes vEnter{from{opacity:.45;translate:0 6px}}
+}
+.vChat .vChips button,.vSkill button{border:1px solid var(--vLine);padding:6px 12px}
+.vChat .vChips button:hover,.vSkill button:hover{color:var(--vA)}
+.vSkill button[aria-pressed=true]:hover{color:var(--vBg)}
+body .vDock button.vAsk{border:1px solid var(--vLine)}
+@media(max-width:760px){
+ .vAudience>div{display:grid;grid-template-columns:repeat(5,auto);justify-content:stretch}
+ .vAudience button{padding:4px 3px;font-size:clamp(12px,3.5vw,15px)}
+ .vAudience button[aria-pressed=true]{border-radius:12px}
+ .vChat .vChips button{font-size:13px;padding:4px 9px}
+ .vChat .vLog{max-height:32dvh}
+ .vSkill button{padding:4px 8px}
+}
+@media(max-width:385px){.vAudience>div{display:flex;justify-content:center}.vAudience button{padding:5px 7px}}
+@media(max-width:600px){
+ #home .intro{padding-top:1.35rem}
+ #home .artZone{max-width:min(95%,36svh);margin-top:6px}
+ #home .pdf{margin-top:10px}
+ #home .stage{top:42%}
+ #home .console{bottom:-6px}
+}
+@media(max-width:420px){
+ #home .pdf{font-size:12px}
+ .vCrumb{font-size:12px}
+}
+@media(max-width:350px){.vDock a,.vDock button.vAsk{font-size:11px}}
+.vChat form input{font-size:16px}
+html[data-theme=light] #techDetail h3{color:var(--vA)!important}
+.vLite::view-transition-group(root){animation:none}

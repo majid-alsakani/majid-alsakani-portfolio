@@ -57,7 +57,7 @@ function renderWire(ctx,s,w,h){
   if(paused)return
   if(target.dataset.countup){
    const begin=performance.now(),end=+target.dataset.countup
-   function frame(now){const f=paused?1:Math.min(1,(now-begin)/850);target.textContent=Math.round(end*(1-(1-f)**3));if(f<1)requestAnimationFrame(frame)}
+   function frame(now){const f=paused?1:Math.min(1,(now-begin)/850);target.textContent=Math.round(+target.dataset.countup*(1-(1-f)**3));if(f<1)requestAnimationFrame(frame)}
    requestAnimationFrame(frame)
   }else target.animate([{opacity:.2,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:430,easing:'ease-out'})
  }),{threshold:.08})
@@ -78,7 +78,7 @@ function renderWire(ctx,s,w,h){
   let i=0;cycle=setInterval(()=>{if(paused||!img.isConnected||modal.open||document.hidden)return clearCover();img.src=photo(list[++i%list.length]);img.animate([{opacity:.45},{opacity:1}],{duration:330})},1400)
  })
  $('#grid').addEventListener('pointerout',e=>{const c=e.target.closest('.tile');if(c&&!c.contains(e.relatedTarget))clearCover()})
- const links=[[0,1],[0],[],[0],[3],[1,0]]
+ const links=[[0,1],[0],[],[0],[3],[0,1,5,11,13],[1,0]]
  function relate(i){
   const group=document.createElement('div');group.className='relate'
   for(const j of links[i]){

@@ -1,4 +1,4 @@
-window.portfolioStories=[
+window.majid_en=[
  {
   "id": "joobea-platform",
   "ar": "جوبيا",
@@ -256,3 +256,5 @@ window.portfolioStories=[
   "path": "portfolio/lockwatch-supply-chain-desk/"
  }
 ];
+
+if(document.documentElement.lang==="en")window.portfolioStories=window.majid_en

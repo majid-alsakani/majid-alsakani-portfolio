@@ -140,7 +140,7 @@ async function main(){
     await load(locale);
     await page.locator(".vAsk").click();
     await page.locator(".vChat input").fill("Joobea");
-    await page.locator(".vChat form button").click();
+    await page.locator(".vChat form .mSend").click();
     assert.equal(await page.locator(".vResponse a").first().getAttribute("href"),prefix+locale+"portfolio/joobea-platform/");
     await page.locator(".vChat input").fill(locale ? "وش تقنياته؟" : "Tech stack");
     await page.locator(".vChat input").press("Enter");
@@ -159,6 +159,33 @@ async function main(){
     assert(await page.locator("#techDetail a").count()>=2);
     await width();
   }
+  await load("ar/portfolio/joobea-platform/#ask");
+  const ask = async q => {
+    await page.locator(".vChat input").fill(q);
+    await page.locator(".mSend").click();
+    return page.locator(".vResponse").last().innerText();
+  };
+  assert.match(await ask("وش تقنياته؟"), /PostgreSQL/);
+  assert.match(await ask("What tools does Joobea use?"), /Documented stack/);
+  assert.match(await ask("Does it use LangGraph?"), /not documented/);
+  assert.match(await ask("Compare Joobea and Omni"), /LangGraph/);
+  assert.equal(await page.locator(".vResponse:last-child .mProject").count(),2);
+  assert.match(await ask("كم راتب ماجد؟"), /موثّقة/);
+  assert.equal(await page.evaluate(()=>localStorage.getItem("majid-v7-threads")),null);
+  await page.locator(".vChatHead button").nth(1).click();
+  await page.locator(".mAction").click();
+  await page.locator(".mBack").click();
+  await page.locator(".vReset").click();
+  await page.locator(".vChatHead button").nth(1).click();
+  await page.locator(".mSaved button").first().click();
+  assert.equal(await page.locator(".vQuery").count(),5);
+  await page.locator(".vChatHead button").nth(1).click();
+  await page.locator(".mSaved button").last().click();
+  assert.equal(await page.locator(".mSaved").count(),0);
+  page.once("dialog",d=>d.accept());
+  await page.locator(".mAction").click();
+  assert.equal(await page.evaluate(()=>localStorage.getItem("majid-v7-threads")),null);
+  await page.keyboard.press("Escape");
   assert.deepEqual(errors,[],"Browser script errors");assert.deepEqual(missing,[],"Missing local assets");
   const noJS=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844},reducedMotion:"reduce"});
   const staticPage=await noJS.newPage();await staticPage.goto(base+"projects/");assert.equal(await staticPage.locator(".projects-archive-card:visible").count(),14);assert(!(await staticPage.locator("[data-project-filter]").isVisible()));

@@ -165,6 +165,7 @@ async function main(){
     await page.locator(".mSend").click();
     return page.locator(".vResponse").last().innerText();
   };
+  assert.equal(await page.locator(".v8[open]").count(),1);
   assert.match(await ask("وش تقنياته؟"), /PostgreSQL/);
   assert.match(await ask("What tools does Joobea use?"), /Documented stack/);
   assert.match(await ask("Does it use LangGraph?"), /not documented/);
@@ -185,6 +186,11 @@ async function main(){
   page.once("dialog",d=>d.accept());
   await page.locator(".mAction").click();
   assert.equal(await page.evaluate(()=>localStorage.getItem("majid-v7-threads")),null);
+  await page.locator(".mBack").click();
+  await ask("وش أفضل مشاريع ماجد؟");
+  assert.match(await ask("طيب الثاني وش تقنياته؟"), /LangGraph/);
+  assert.match(await ask("قارنه بالأول"), /PostgreSQL/);
+  assert.equal(await page.locator(".vResponse:last-child .mTable").count(),1);
   await page.keyboard.press("Escape");
   assert.deepEqual(errors,[],"Browser script errors");assert.deepEqual(missing,[],"Missing local assets");
   const noJS=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844},reducedMotion:"reduce"});

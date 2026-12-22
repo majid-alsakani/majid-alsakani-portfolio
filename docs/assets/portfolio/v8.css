@@ -1,0 +1,92 @@
+body dialog.vChat.v8{width:min(94vw,620px);max-width:100vw;height:min(770px,92dvh);max-height:100dvh;border-radius:24px;--edge:22px;background:var(--vBg);font-size:16px}
+body dialog.v8.vChat[open]{grid-template-rows:auto minmax(0,1fr) auto auto}
+body dialog.v8.vChat.mEmpty[open]{grid-template-rows:auto auto minmax(0,1fr) auto}
+body dialog.v8.vChat.mMax{height:100dvh;width:100vw;border-radius:0;--edge:max(20px,calc((100vw - 850px)/2))}
+.v8.vChat [hidden],.vChat.v8.mTools :is(.vLog,.mFoot,.vChips),.vChat.v8:not(.mBusy) .mStop,.v8.vChat .vResponse:not(:last-child) .mRetry{display:none}
+.vChat.v8 .vChatHead{padding:14px var(--edge);gap:8px;background:var(--vPanel)}
+.v8 .mTitle{flex:1;font-size:18px;line-height:1.4}
+.v8 .mTitle small{display:block;direction:ltr;font:600 10px/1.5 monospace;letter-spacing:.15em;color:var(--vA);text-align:match-parent}
+[dir=rtl] .v8 .mTitle small{text-align:right}
+.vChat.v8 button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.vChat.v8 button{min-height:38px;min-width:38px;gap:6px;border-radius:11px;padding:6px 9px;color:var(--vSoft);background:transparent;font:15px/1.45 VText,Arial,sans-serif}
+.vChat.v8 button:hover,.vChat.v8 button.mOn{color:var(--vA);background:var(--vPanel)}
+.vChat.v8 .vChatHead button{width:38px}
+.vChat.v8 .vDismiss{border:1px solid var(--vLine)}
+.vChat.v8 .vLog{padding:18px var(--edge);min-width:0;overflow-x:hidden;scrollbar-color:var(--vLine) transparent}
+.vChat.v8 .vWelcome{padding:clamp(8px,4vh,50px) 0 0}
+.vChat.v8 .vWelcome strong{font-size:clamp(22px,4vw,29px)}
+.vChat.v8 .vWelcome p{line-height:1.65;font-size:16px}
+.vChat.v8 .vChips{display:flex;flex-wrap:wrap;gap:6px;padding:6px var(--edge);align-content:center}
+.vChat.v8.mEmpty .vChips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px var(--edge) 22px;overflow:auto}
+.vChat.v8 .vChips button{padding:6px 10px;border-radius:16px;color:var(--vInk);font-size:14px}
+.vChat.v8 .vChips button:after{display:none}
+.vChat.v8.mEmpty .vChips button{border-radius:16px;background:var(--vPanel);height:100%;min-height:76px;padding:12px 16px;gap:12px;justify-content:flex-start;text-align:start;font-size:16px}
+.vChat.v8 .vChips button svg{color:var(--vA)}
+.vChat.v8:not(.mEmpty) .vChips button svg{display:none}
+.vChat.v8 .vResponse{background:var(--vPanel);border-radius:18px;padding:14px 16px;line-height:1.7}
+.vChat.v8 .vResponse p+p{margin-top:12px}
+.vChat.v8 .vSources{gap:8px 15px}
+.v8 .mActions,.v8 .mRow,.v8 .mProject,.v8 .mProject a,.v8 .mSaved{display:flex;align-items:center;gap:7px}
+.v8 .mProject{flex-wrap:wrap;padding:9px;border-radius:13px;background:var(--vBg);margin-top:10px}
+.v8 .mProject a{flex:1;gap:10px;color:var(--vInk);margin:0;min-width:145px}
+.v8 .mProject small{display:block;font:12px/1.5 VText;direction:ltr;color:var(--vSoft)}
+.v8 .mProject img{width:82px;height:62px;object-fit:cover;object-position:top;border-radius:7px}
+.v8 .mProject video{width:100%;border-radius:10px;max-height:42dvh;background:#000}
+.v8.vChat .mProject button,.v8.vChat .mMode,.v8.vChat .mBack{color:var(--vA);font-size:14px}
+.v8 .mActions{margin:8px 0 -6px;gap:3px}
+.v8 .mActions button{font-size:13px}
+.v8 .mActions svg{width:16px}
+.v8 .mFoot{padding:0 var(--edge) 10px}
+.v8 .mRow{justify-content:space-between;font-size:13px}
+.v8 .mStatus{margin-inline-start:auto;color:var(--vSoft)}
+.v8.vChat form{margin:0;background:var(--vPanel);border:1px solid var(--vLine);padding:5px;gap:3px;border-radius:16px}
+.v8.vChat form:focus-within{border-color:var(--vA)}
+.v8.vChat form input{background:none;border:0;padding:8px;min-height:42px;color:var(--vInk);font-size:16px}
+body .v8.vChat form input:focus-visible{outline:none}
+.v8.vChat form .mSend,.v8.vChat .mAction{background:var(--vA);color:var(--vBg)}
+.v8 .mNote{display:block;font-size:12px;text-align:center;margin-top:6px;color:var(--vSoft)}
+.v8 .mDraft{border-inline-start:2px solid var(--vA);padding-inline-start:12px;margin-bottom:14px}
+.v8 .mDraft strong{font-size:13px;color:var(--vA)}
+.v8 .mPanel{padding:20px var(--edge);overflow:auto;grid-row:2/-1}
+.v8 .mPanel h3{margin:22px 0 10px}
+.v8 .mPanel p{margin-bottom:18px}
+.v8 .mSaved{margin-top:12px;border-top:1px solid var(--vLine);justify-content:space-between}
+.v8 .mSaved button{text-align:start;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:no-preference){
+ .v8.mBusy .vChatHead img{animation:think7 1.15s ease-in-out infinite alternate}
+ @keyframes think7{to{transform:translateY(-3px) rotate(-8deg);filter:drop-shadow(0 0 8px #47eed29e)}}
+}
+@media(max-width:620px){
+ body dialog.v8.vChat,body dialog.v8.vChat.mMax{--edge:13px;width:96vw;height:94dvh;border-radius:18px}
+ body dialog.v8.vChat.mMax{width:100vw;height:100dvh;border-radius:0}
+ .vChat.v8 .vChatHead{gap:3px;padding-block:10px}
+ .vChat.v8 .mTitle{font-size:15px}
+ .vChat.v8 .vWelcome{padding-top:12px}
+ .vChat.v8 .vChips{gap:5px}
+ .vChat.v8.mEmpty .vChips{gap:8px}
+ .vChat.v8.mEmpty .vChips button{font-size:14px;flex-direction:column;align-items:flex-start;padding:10px;gap:6px;min-height:70px}
+ .vChat.v8 .vResponse{padding:12px 10px}
+ .vChat.v8:not(.mEmpty) .vChips{flex-wrap:nowrap;overflow:auto;scrollbar-width:none}
+ .vChat.v8:not(.mEmpty) .vChips button{flex:none;font-size:13px}
+ .vChat.v8 .mStatus{font-size:12px}
+ .v8 .mNote{font-size:11px}
+ .v8 .mProject img{width:65px;height:52px}
+}
+@media(max-height:690px){
+ .vChat.v8.mEmpty .vChips{align-content:start;gap:6px;padding-block:4px}
+ .vChat.v8.mEmpty .vChips button{min-height:44px;padding:7px;flex-direction:row;align-items:center}
+ .vChat.v8 .vWelcome{padding:0}
+ .v8 .mNote{display:none}
+ .vChat.v8 .vLog{padding-block:10px}
+}
+@media(max-height:500px){
+ .vChat.v8:not(.mEmpty) .vChips,.vChat.v8 .vWelcome p{display:none}
+ .vChat.v8 .vChatHead{padding-block:4px}
+}
+
+.v8 .mTable{width:100%;font-size:14px;border-collapse:collapse;table-layout:fixed;margin-top:12px}
+.v8 .mTable td{padding:8px;border:1px solid var(--vLine);overflow-wrap:anywhere}
+.v8 .mTable tr:first-child{color:var(--vA);font-weight:bold}
+.v8 .mBrief{width:100%;min-height:96px;border:1px solid var(--vLine);border-radius:10px;background:var(--vBg);color:var(--vInk);font:inherit;padding:10px;margin-block:10px}
+.vChat.v8 .mRole{border:1px solid var(--vLine);margin:5px;color:var(--vInk)}
+.v8 .mNote{display:block;font-size:11px;line-height:1.3}

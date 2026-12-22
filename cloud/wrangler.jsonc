@@ -1,0 +1,11 @@
+{
+ "name":"majid-ai-v8",
+ "main":"worker.mjs",
+ "compatibility_date":"2025-09-01",
+ "workers_dev":true,
+ "ai":{"binding":"AI"},
+ "ratelimits":[
+  {"name":"PER_VISITOR","namespace_id":"8001","simple":{"limit":6,"period":60}},
+  {"name":"SITE","namespace_id":"8002","simple":{"limit":30,"period":60}}
+ ]
+}
